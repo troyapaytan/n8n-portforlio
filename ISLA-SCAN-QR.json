@@ -1,0 +1,635 @@
+{
+  "name": "ISLA-SCAN-QR",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "islascan",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -768,
+        -160
+      ],
+      "id": "181761da-2cba-4213-85c1-2ac4a1b21f43",
+      "name": "Webhook",
+      "webhookId": "452e3f4d-d7fc-4088-8096-ea3799d5e8df"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1200,
+        -176
+      ],
+      "id": "7da52202-a69d-43ef-addb-961c16a86519",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9dabad0d-4419-421a-add0-342c3656108d",
+              "name": "body.code",
+              "value": "={{ $json.body.code.replace(\"checkin_\",\"\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -576,
+        -160
+      ],
+      "id": "87fd7ec4-2aa5-4628-8cd5-268efbe66cad",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "bookings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "bookref",
+              "keyValue": "={{ $json.body.code }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -160
+      ],
+      "id": "95b2b652-5e28-46b3-9789-23b8efb33ff4",
+      "name": "Get a row",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "13ddc82a-7454-4261-8d56-679e2ff926fb",
+              "name": "FirstName",
+              "value": "={{ $('Get a row').item.json['Full Name'].split(' ')[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "bb71d874-5bca-4e61-9f78-caa9a8513a04",
+              "name": "FullName",
+              "value": "={{ $('Get a row').item.json['Full Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "1ed3dde7-43f2-4307-a5c2-7211c69af91b",
+              "name": "Booking Type",
+              "value": "={{ $('Get a row').item.json['Booking Type'] }}",
+              "type": "string"
+            },
+            {
+              "id": "20a5e84b-2395-4be9-ac11-a18d3fdca60c",
+              "name": "GuestCount",
+              "value": "={{ $('Get a row').item.json['#Guest'] }}",
+              "type": "number"
+            },
+            {
+              "id": "9dfd646f-9418-4966-9b56-7dab46a56bf1",
+              "name": "Check-in/out",
+              "value": "={{ $('Get a row').item.json['Check-in'] }} to {{ $('Get a row').item.json['Check-out'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c664ac39-f2e3-4b7b-9341-2eaf18cbd6f6",
+              "name": "voucher-code",
+              "value": "={{ $('Edit Fields2').item.json['voucher-code'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1024,
+        -176
+      ],
+      "id": "2c5d7d70-a249-43bf-ba99-d94a5b825245",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "97d7e84a-ac83-4ac4-aa42-ee0098ecaed6",
+              "leftValue": "={{ $json.islapass_status }}",
+              "rightValue": "out",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        32,
+        -160
+      ],
+      "id": "ca5dac76-e8de-4def-9c5d-4cffad994b83",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        624,
+        80
+      ],
+      "id": "2d5550aa-f1fb-436f-b6ca-1360d41434f8",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE bookings\nSET\n  \"islapass_status\" = 'in',\n  \"in-time\" = '{{ $now.format('H:MM a | yyyy-MM-dd') }}'\nWHERE \"bookref\" = '{{ $('Get a row').first().json.bookref }}';",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        288,
+        -176
+      ],
+      "id": "a2c7acda-3ed7-4393-8293-54303a289dcb",
+      "name": "islapass_status:in",
+      "credentials": {
+        "postgres": {
+          "id": "Zt6hQNbPpTZeVWGV",
+          "name": "AISLA_postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "wifivouchers",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "sent",
+              "keyValue": "False"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        496,
+        -176
+      ],
+      "id": "64c1c4ce-446c-4401-981c-d094a9c6d4bc",
+      "name": "Get a row1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7eb0c6e6-a712-4861-896b-3b0487b89386",
+              "name": "voucher-code",
+              "value": "={{ $('Get a row1').first().json['voucher-code'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        656,
+        -176
+      ],
+      "id": "0b523940-b80d-4d8b-a09b-e0fe19179347",
+      "name": "Edit Fields2",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE wifivouchers\nSET\n  \"sent\" = TRUE,\n  \"user\" = '{{ $('Get a row').item.json.FBName }}',\n  \"bookingref\" = '{{ $('Get a row').item.json.bookref }}'\nWHERE \"voucher-code\" = '{{ $json['voucher-code'] }}';",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        832,
+        -176
+      ],
+      "id": "f3a9ce23-8d9e-4899-a4de-1db5f589d68b",
+      "name": "wifi-voucher update",
+      "credentials": {
+        "postgres": {
+          "id": "Zt6hQNbPpTZeVWGV",
+          "name": "AISLA_postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9906cb00-c1a0-4c3d-a5a5-2b09ef9252c4",
+              "leftValue": "={{ $json }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        -160
+      ],
+      "id": "65e458a6-13ce-4bd2-b929-84b9951638f1",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"response\": \"DOES_NOT_EXIST\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        48,
+        240
+      ],
+      "id": "825f330a-4661-4651-9a26-ca8391961cf6",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "wifivouchers",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user",
+              "keyValue": "={{ $json.FBName }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        256,
+        80
+      ],
+      "id": "4ad7683c-0dd6-4096-b56c-38d560971758",
+      "name": "Get a row2",
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "13ddc82a-7454-4261-8d56-679e2ff926fb",
+              "name": "FirstName",
+              "value": "={{ $('Get a row').item.json['Full Name'].split(' ')[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "bb71d874-5bca-4e61-9f78-caa9a8513a04",
+              "name": "FullName",
+              "value": "={{ $('Get a row').item.json['Full Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "1ed3dde7-43f2-4307-a5c2-7211c69af91b",
+              "name": "Booking Type",
+              "value": "={{ $('Get a row').item.json['Booking Type'] }}",
+              "type": "string"
+            },
+            {
+              "id": "20a5e84b-2395-4be9-ac11-a18d3fdca60c",
+              "name": "GuestCount",
+              "value": "={{ $('Get a row').item.json['#Guest'] }}",
+              "type": "number"
+            },
+            {
+              "id": "9dfd646f-9418-4966-9b56-7dab46a56bf1",
+              "name": "Check-in/out",
+              "value": "={{ $('Get a row').item.json['Check-in'] }} to {{ $('Get a row').item.json['Check-out'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c664ac39-f2e3-4b7b-9341-2eaf18cbd6f6",
+              "name": "voucher-code",
+              "value": "={{ $json[\"voucher-code\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "9563739f-984d-4357-b449-750131a518cc",
+              "name": "status",
+              "value": "RESCAN",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        80
+      ],
+      "id": "9ecaa06c-02ca-4082-9924-aa8e1b50bcef",
+      "name": "Edit Fields3"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "aisla.taptan.space",
+            "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+            "content-length": "35",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "accept-language": "en-US,en;q=0.6",
+            "cdn-loop": "cloudflare; loops=1",
+            "cf-connecting-ip": "112.208.181.83",
+            "cf-ipcountry": "PH",
+            "cf-ray": "9eb1ff333c2458fe-LAX",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "content-type": "application/json",
+            "origin": "http://localhost:5173",
+            "priority": "u=1, i",
+            "referer": "http://localhost:5173/",
+            "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Brave\";v=\"146\"",
+            "sec-ch-ua-mobile": "?1",
+            "sec-ch-ua-platform": "\"iOS\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "cross-site",
+            "sec-gpc": "1",
+            "via": "2.0 Caddy",
+            "x-forwarded-for": "104.23.251.85",
+            "x-forwarded-host": "aisla.taptan.space",
+            "x-forwarded-proto": "https"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "code": "checkin_2026040723420340"
+          },
+          "webhookUrl": "https://aisla.taptan.space/webhook/islascan",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a row": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "islapass_status:in",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a row2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "islapass_status:in": {
+      "main": [
+        [
+          {
+            "node": "Get a row1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a row1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "wifi-voucher update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wifi-voucher update": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a row2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Manila",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "ade90306-c3c1-4503-b9e5-f78adb87336a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b8d3b4484574cb8eb4242e83916696f9217099625af58bec9c5859663be3af9"
+  },
+  "id": "4GeUx4EjiHJHIigI",
+  "tags": [
+    {
+      "updatedAt": "2026-04-12T14:14:39.657Z",
+      "createdAt": "2026-04-12T14:14:39.657Z",
+      "id": "Jyf5LVQDRmCB2h9L",
+      "name": "ISLASCAN"
+    }
+  ]
+}

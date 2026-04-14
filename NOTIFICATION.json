@@ -1,0 +1,198 @@
+{
+  "name": "NOTIFICATION",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -144,
+        -80
+      ],
+      "id": "e5820531-8bb5-4db8-abbe-c49de939f039",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "push_subscriptions",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        272,
+        -80
+      ],
+      "id": "309860ff-5d36-44e3-976e-e102aa832fe3",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0c76ebb1-4d48-49a6-bf57-6d3e6e5c5574",
+              "name": "type",
+              "value": "Booking",
+              "type": "string"
+            },
+            {
+              "id": "a8751de3-5ce2-4db1-86c4-793697b00899",
+              "name": "content",
+              "value": "hello test booking",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        64,
+        -80
+      ],
+      "id": "352f0276-2280-47dd-a3c8-18f308926cda",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://fcm.googleapis.com/v1/projects/studio-3756876219-17437/messages:send",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": {\n    \"token\": \"{{ $json.fcm_token }}\",\n    \"notification\": {\n      \"title\": \"{{ $('When Executed by Another Workflow').item.json.Title }}\",\n      \"body\": \"{{ $('When Executed by Another Workflow').item.json.Content }}\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        480,
+        -80
+      ],
+      "id": "abe89ac9-b243-4d42-ae44-29e473ce0f71",
+      "name": "HTTP Request",
+      "executeOnce": false,
+      "credentials": {
+        "googleApi": {
+          "id": "dFdKMk1Q3HBRFaNx",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "notification_log",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "title",
+              "fieldValue": "={{ $('When Executed by Another Workflow').item.json.Title }}"
+            },
+            {
+              "fieldId": "content",
+              "fieldValue": "={{ $('When Executed by Another Workflow').item.json.Content }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        688,
+        -80
+      ],
+      "id": "62d50a66-4e9d-4e57-ac04-33e0083714c2",
+      "name": "notification_log",
+      "executeOnce": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "Title": "BOOKING EXPIRED - Troy Andrei Paytan - Big Dome",
+          "Content": "6-hour payment window has expired. Send a follow-up to rebook."
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "notification_log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c80614de-1a96-44f6-97ff-98ce25b8e567",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b8d3b4484574cb8eb4242e83916696f9217099625af58bec9c5859663be3af9"
+  },
+  "id": "87TCtK987WUqYfY5",
+  "tags": []
+}

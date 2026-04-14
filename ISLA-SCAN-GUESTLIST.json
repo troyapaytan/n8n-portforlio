@@ -1,0 +1,371 @@
+{
+  "name": "ISLA-SCAN-GUESTLIST",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "islascan-guestlist",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -192,
+        16
+      ],
+      "id": "b151a8dd-f434-40fa-ad30-fc837b16a77b",
+      "name": "Webhook",
+      "webhookId": "33978c8f-58f9-4764-ae37-4018de02f324"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        816,
+        -48
+      ],
+      "id": "cd64fb96-c3b6-4e03-9ac8-0cb9f6e9bfac",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "bookings",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        32,
+        0
+      ],
+      "id": "a0e28c68-eee2-4e59-b355-1d9a4075e393",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2349f35b-6500-4065-8c0b-6271114d6a2d",
+              "leftValue": "={{ $json[\"Check-in\"] }}",
+              "rightValue": "={{ $now.format('yyyy-MM-dd') }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "ddd9db28-d1c2-4567-a260-38fdaa60827a",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "0f996f10-b1f2-46f6-b791-4bbd6f8663d3",
+      "name": "Filter",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        -160
+      ],
+      "id": "4ed5e6b3-5d3f-40d5-b5e9-b7f0c5db0da3",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9579c108-2b0c-4aaa-9eb9-da20995fc828",
+              "name": "Full Name",
+              "value": "={{ $json[\"Full Name\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "290fe01e-58cf-4341-873b-5b3b6c04a512",
+              "name": "Booking Type",
+              "value": "={{ $json[\"Booking Type\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "e09b35ce-9edd-487c-a90d-b6e9ec47ab98",
+              "name": "#Guest",
+              "value": "={{ $json[\"#Guest\"] }}",
+              "type": "number"
+            },
+            {
+              "id": "b0ea53e6-050f-4ff4-9972-d5d49f587832",
+              "name": "Payment_Status",
+              "value": "={{ $json[\"Paid?\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "878b86f1-75f2-4830-b7e8-62ab0aac3097",
+              "name": "ID_verified?",
+              "value": "={{ $json[\"ID verified?\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "e3663fa3-5d0b-4e93-a7fc-59b3f7a9b400",
+              "name": "Guestlist_sent",
+              "value": "={{ $json.list_sent }}",
+              "type": "string"
+            },
+            {
+              "id": "2171cb02-8e94-4b0e-8344-b4ab6e2d0bcf",
+              "name": "Balance",
+              "value": "={{ $json.Balance }}",
+              "type": "number"
+            },
+            {
+              "id": "7d5527b7-95a5-4ecf-93b0-0a951fdfd67f",
+              "name": "bookref",
+              "value": "={{ $json.bookref }}",
+              "type": "string"
+            },
+            {
+              "id": "64285a87-f84c-4585-98ff-9d9f4a0e5e19",
+              "name": "islapass_sent",
+              "value": "={{ $json.islapass_sent }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        -48
+      ],
+      "id": "eb0b0431-f11a-4557-8676-3527b0fa3a68",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ebc91111-8f2d-4e8e-9fe4-33d55aa32281",
+              "leftValue": "={{ $json.FBName }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        368,
+        0
+      ],
+      "id": "45480103-34da-4961-825c-fa0ad3a51d98",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"response\": \"NO_GUEST\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        640,
+        160
+      ],
+      "id": "9750254a-bde2-476d-a757-5335bfd98f3b",
+      "name": "Respond to Webhook1"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "aisla.taptan.space",
+            "user-agent": "Mozilla/5.0 (Linux; Android 15; Infinix X6871 Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/148.0.7778.4 Mobile Safari/537.36",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "accept-language": "en-US,en;q=0.9",
+            "cdn-loop": "cloudflare; loops=1",
+            "cf-connecting-ip": "112.208.181.83",
+            "cf-ipcountry": "PH",
+            "cf-ray": "9ebfcd6d8ce65e6f-LAX",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "origin": "https://localhost",
+            "priority": "u=1, i",
+            "referer": "https://localhost/",
+            "sec-ch-ua": "\"Chromium\";v=\"148\", \"Android WebView\";v=\"148\", \"Not/A)Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?1",
+            "sec-ch-ua-platform": "\"Android\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "cross-site",
+            "via": "2.0 Caddy",
+            "x-forwarded-for": "172.70.206.128",
+            "x-forwarded-host": "aisla.taptan.space",
+            "x-forwarded-proto": "https",
+            "x-requested-with": "com.isla.scan"
+          },
+          "params": {},
+          "query": {},
+          "body": {},
+          "webhookUrl": "https://aisla.taptan.space/webhook/islascan-guestlist",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Manila",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "c84e810c-2be9-497c-bcf3-7109853de2b0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b8d3b4484574cb8eb4242e83916696f9217099625af58bec9c5859663be3af9"
+  },
+  "id": "935tgSMbhXdGvYIi",
+  "tags": [
+    {
+      "updatedAt": "2026-04-12T14:14:39.657Z",
+      "createdAt": "2026-04-12T14:14:39.657Z",
+      "id": "Jyf5LVQDRmCB2h9L",
+      "name": "ISLASCAN"
+    }
+  ]
+}

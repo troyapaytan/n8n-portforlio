@@ -1,0 +1,4161 @@
+{
+  "name": "AISLA_MAIN",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aislachat",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -752,
+        1536
+      ],
+      "id": "04f08d11-2fed-44dc-b588-a606dc3e6759",
+      "name": "Messenger Webhook",
+      "webhookId": "d6591335-d6bb-4ae3-8bd6-9ae199eee4e0"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "frequencyPenalty": 0,
+          "presencePenalty": 0.1,
+          "temperature": 0.2,
+          "maxRetries": 2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        4208,
+        1712
+      ],
+      "id": "3b236617-4c76-43f4-983d-ca1cd135cc1d",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "graphApiVersion": "v22.0",
+        "node": "=me/conversations",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"fields\": \"messages{message,from,attachments}\"\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        -576,
+        1536
+      ],
+      "id": "9dde37cb-2c4c-4f5e-99d8-ee3abd5cbd2a",
+      "name": "Facebook Graph API1",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3792,
+        1680
+      ],
+      "id": "e64f4d56-f12f-4a0f-aa3e-186758f0c6c4",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -1360,
+        1008
+      ],
+      "id": "ec72ceef-7660-4b01-8906-27e555a1ffa6",
+      "name": "TEST MEMORY"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query['hub.challenge'] }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -1584,
+        1024
+      ],
+      "id": "350e316b-3d6a-485b-b5cb-fe8c5eb6d51e",
+      "name": "FB Handshake"
+    },
+    {
+      "parameters": {
+        "content": "## WORKFLOW TOOLS\n",
+        "height": 300,
+        "width": 640,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1632,
+        896
+      ],
+      "typeVersion": 1,
+      "id": "a3c487ac-7b83-4058-aa7e-35f3846ed607",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "95af3ba5-e059-489f-8d65-167187ecaca2",
+              "leftValue": "={{ $('Edit Fields').item.json.Message }}",
+              "rightValue": "GLAMPTEAM",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "e5b306c1-3750-4f2b-a793-bf17b3b641df",
+              "leftValue": "={{ $('Edit Fields').item.json.Message }}",
+              "rightValue": "glampteam",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "f2a44a04-000e-4d44-b066-aa80fc449f1f",
+              "leftValue": "={{ $('Edit Fields').item.json.Message }}",
+              "rightValue": "GlampTeam",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "4ee04fb1-a658-462d-8131-736580389411",
+              "leftValue": "={{ $('Edit Fields').item.json.Message }}",
+              "rightValue": "Glampteam",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "b85ae8ae-e545-437a-ad5a-2631baf67804",
+              "leftValue": "={{ $('Edit Fields').item.json.Message }}",
+              "rightValue": "glamp team",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3904,
+        1040
+      ],
+      "id": "2bd10b68-de42-4d56-9d17-91bb39c68a8b",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "56152aa9-cb07-4d6d-95d9-489954de0ef0",
+              "leftValue": "={{ $json.sender_ids }}",
+              "rightValue": "={{ $('Edit Fields').item.json.SenderID }}",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3584,
+        1568
+      ],
+      "id": "ea5bbd12-08ce-42f3-b3dd-5f8585e949cc",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1168,
+        1008
+      ],
+      "id": "6e93ebb5-636a-403a-8a78-b8c948ec4966",
+      "name": "When chat message received",
+      "webhookId": "5224f524-0933-40c0-801a-ca8ad9897474"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      message: $('AISLA FAQs').first().json.output.aisla_response\n        .replace(/\\n/g, \"\\\\u000A\")\n        .replace(/\"/g, \"\\\\u0022\")    // Convert double quotes\n        .replace(/'/g, \"\\\\u0027\")    // Convert single quotes\n        .replace(/\\*\\*/g, \" \")       // Remove double #\n        .replace(/\\#/g, \"\")         // Remove single #\n        .replace(/!/g, \".\")         //Replace Excl.pnts\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7760,
+        1184
+      ],
+      "id": "9105a97f-df81-42ea-9e22-b18d019aa213",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "lzKQn5fB3E4peO1r",
+          "mode": "list",
+          "cachedResultName": "BLOCKED_ID"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3376,
+        1552
+      ],
+      "id": "a0897237-1ffe-4af4-baec-d4b6b2d4ec64",
+      "name": "search_blocked_id"
+    },
+    {
+      "parameters": {
+        "name": "get_pic",
+        "workflowId": {
+          "__rl": true,
+          "value": "fnKZ2N4VsGMTAzEH",
+          "mode": "list",
+          "cachedResultName": "GET_PIC"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2,
+      "position": [
+        5488,
+        2160
+      ],
+      "id": "2428f495-4ecd-473f-bbbd-b407236d920c",
+      "name": "get_pic",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"{{ $json.message }}\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        7984,
+        1184
+      ],
+      "id": "4bfc9567-52ef-4a5e-8bd9-f1c53e475e87",
+      "name": "Facebook Graph API3",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        5744,
+        2288
+      ],
+      "id": "aba3bb93-0c2b-44ea-b6c0-26e295dfccb0",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7df52a4-d4cd-4a77-8943-7e0fad6a287b",
+              "name": "ID",
+              "value": "={{ $('Facebook Graph API1').item.json.data[0].messages.data[0].id }}",
+              "type": "string"
+            },
+            {
+              "id": "a5c0e388-6590-4e5c-8f25-e8c0afb8fcfc",
+              "name": "SenderID",
+              "value": "={{ $('Edit Fields').item.json.SenderID }}",
+              "type": "string"
+            },
+            {
+              "id": "d5ec279c-0ddc-4e7e-8049-2b266f863858",
+              "name": "=FirstName",
+              "value": "={{ $('Edit Fields').item.json.FirstName }}",
+              "type": "string"
+            },
+            {
+              "id": "e5006447-e9d9-4787-ac45-8d319baa0aff",
+              "name": "Name",
+              "value": "={{ $('Edit Fields').item.json.Name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4464,
+        976
+      ],
+      "id": "72460193-2716-431f-bab3-9a305f317af0",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Bv033WpOyzfQnkmj",
+          "mode": "list",
+          "cachedResultName": "GLAMP_TEAM"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        4672,
+        976
+      ],
+      "id": "1fa197b5-c4a8-4f24-b8c6-39d37c38e13f",
+      "name": "GLAMPTEAM"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7df52a4-d4cd-4a77-8943-7e0fad6a287b",
+              "name": "ID",
+              "value": "={{ $('Facebook Graph API1').item.json.data[0].messages.data[0].id }}",
+              "type": "string"
+            },
+            {
+              "id": "a5c0e388-6590-4e5c-8f25-e8c0afb8fcfc",
+              "name": "SenderID",
+              "value": "={{ $('Edit Fields').item.json.SenderID }}",
+              "type": "string"
+            },
+            {
+              "id": "d5ec279c-0ddc-4e7e-8049-2b266f863858",
+              "name": "=FirstName",
+              "value": "={{ $('Edit Fields').item.json.FirstName }}",
+              "type": "string"
+            },
+            {
+              "id": "e5006447-e9d9-4787-ac45-8d319baa0aff",
+              "name": "Name",
+              "value": "={{ $('Edit Fields').item.json.Name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2688,
+        2144
+      ],
+      "id": "aab858c7-b2a1-4af4-9ba4-fb4079afa78b",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "0lDrsfnsxo3kCcsJ",
+          "mode": "list",
+          "cachedResultName": "CALL AISLA"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2912,
+        2144
+      ],
+      "id": "b01433df-09a4-4af4-91c9-b8ea52a6274d",
+      "name": "CALL AISLA"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a5c0e388-6590-4e5c-8f25-e8c0afb8fcfc",
+              "name": "SenderID",
+              "value": "={{ $('Edit Fields').item.json.SenderID }}",
+              "type": "string"
+            },
+            {
+              "id": "e5006447-e9d9-4787-ac45-8d319baa0aff",
+              "name": "Name",
+              "value": "={{ $('Edit Fields').item.json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "3ff3403c-30a0-497c-969f-5098deeed9d8",
+              "name": "ImageURL",
+              "value": "={{ $('Edit Fields').item.json.ImageURL }}",
+              "type": "string"
+            },
+            {
+              "id": "16bf79d3-2e83-4e91-9935-8f5ccfa10627",
+              "name": "FirstName",
+              "value": "={{ $('Edit Fields').item.json.FirstName }}",
+              "type": "string"
+            },
+            {
+              "id": "cd6e7a98-cc32-4550-8e76-a627c7a37456",
+              "name": "Sender_Action?",
+              "value": "={{ $json[\"Sender_Action?\"] }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2624,
+        1472
+      ],
+      "id": "f8b23ea9-7375-4261-9edb-6672ec73a1c6",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2600ff7e-b2ca-4930-a855-8e9b3efa4e8f",
+              "leftValue": "={{ $('Edit Fields').item.json.ImageURL }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2352,
+        1520
+      ],
+      "id": "ba88493e-a3dc-4688-b62a-a8629c8a2908",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "cDO1qQ322tPDOviS",
+          "mode": "list",
+          "cachedResultName": "PHOTO_VERIFY"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2816,
+        1472
+      ],
+      "id": "5e574c8c-4b27-4148-9aa9-81bfd448c788",
+      "name": "PHOTO_VERIFY"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "NdgRlPMYpw4KzAJL",
+          "mode": "list",
+          "cachedResultName": "LOGGER"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        864,
+        1216
+      ],
+      "id": "eec8c493-9cc4-4be0-aeff-877193e504a2",
+      "name": "check logs"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Edit Fields').item.json.SenderID }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        5328,
+        1920
+      ],
+      "id": "aade62eb-3e44-4afc-80e4-5fc5b938ebb3",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "Zt6hQNbPpTZeVWGV",
+          "name": "AISLA_postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# MESSENGER WEBHOOK\n### -Triggers for every message sent to AISLA\n### -Edit Fields parses payload into First Name, Name, Sender_ID, Message \n### -check_logs - checks if the Sender_id exists in the chat_info table in AISLA DB. If it does not, its going to be added along with the Facebook name and first name. The chat_info table is essential for the booking form and  booking code. ",
+        "height": 808,
+        "width": 1860,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        1008
+      ],
+      "id": "782a20ee-fd7d-4358-bf9e-4be93cdb6b93",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# TOGGLE AISLA ON\n### removes customer's sender_id from the blocked_id table, and enables AISLA bot for them \n",
+        "height": 400,
+        "width": 1040,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        1936
+      ],
+      "id": "f986908b-5740-479a-a959-9dbf4a8f492c",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "# SEARCH BLOCKED IDs\n### Blocked IDs are customers who disabled AISLA bot \n### and Isla Page to prevent looping. If the id exists in the table, the execution will stop by doing nothing.\n",
+        "height": 520,
+        "width": 672,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3280,
+        1360
+      ],
+      "id": "64fc17cd-e9cb-41b4-bc7d-0e0ff51576d0",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "# TOGGLE AISLA OFF (GlampTeam)\n### adds customer's sender_id from the blocked_id table, and disables AISLA bot for them \n",
+        "height": 400,
+        "width": 1008,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3840,
+        768
+      ],
+      "id": "4b04ed3e-3aff-4783-b654-6208326bebe4",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "# VERIFY IMAGE SENT \n### Sent images will be processed here. AI will analyze the image and will decide if its an ID, proof of transaction or others. If it is an ID or proof of transaction,  manager verification is required.",
+        "height": 408,
+        "width": 712,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2320,
+        1360
+      ],
+      "id": "daddf3d5-750b-4656-ab7d-c44c00eb3bd4",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "# BOOKING?RATES?\n### Classifies customers' intent to book a reservation.",
+        "height": 792,
+        "width": 1216,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        8256,
+        976
+      ],
+      "id": "29241b60-789e-4610-9944-9f2bb9a4667f",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "## BOOKING FORM \n### When the customer's intent is identified as \"sure to book\", a link to the booking form will be sent along with a # booking code (sender_id) for access.\n\n\n\n\n\n\n\n\n\n\n\nForm Features & Workflow:\n- Collects guest details: Legal Name, Phone, Email, Booking Type, Number of Guests, etc.\n\n- Checks availability of domes and dates, and validates the customer's selection.\n\n- Verifies the total number of guests against the capacity of the chosen domes.\n\n- Calculates the booking cost using AISLA’s price list, including required downpayment and security deposit.\n\n- Sends a booking invoice email with guest details and a full price breakdown.\n\n- Records the booking details in AISLA’s database.\n\n- Creates Google Calendar event(s) for the reserved domes and dates.\n\n- Applies a 24-hour payment window.\n\n- If payment status remains \"unpaid\" after 24 hours, the calendar event(s) and booking record will be automatically removed.",
+        "height": 696,
+        "width": 1048,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        2736
+      ],
+      "id": "6b561f7f-2b92-4f6a-94da-7a9cc2c4f957",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Edit Fields').item.json.Message }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=# Response Constraints:\n\n* NEVER provide generic camping advice or fabricate information about Isla Rivière services.\n* Always **represent Isla Rivière specifically**, never camping in general.\n* NEVER embed URLs as clickable links; output only plaintext URLs. (no hyperlinks or markdown links)\n* For first-time visitors or campers asking about equipment/preparation, answer only from main_knowledge.\n* Avoid sounding like a generic camping advisor; reference only Isla Rivière offerings.\n* Always call main_knowledge first, then pricing as needed.\n* For availability, direct customers to view 👉 https://islariviere.com/islacalendar (plaintext).\n* When customers want to book, prompt:\n\"You can finalize your booking and secure your slot directly through our website at islariviere.com. We look forward to hosting you!\"\n* For special requests, respond:\n\"Just contact our GlampTeam to check the availability of your special request. While we love helping guests celebrate, please note that some requests may not be possible due to logistical or policy limitations. Let's see what we can make happen!\"\n* For any failed tool calls, say:\n\"I'm unable to fetch the latest info right now. Type 'GlampTeam' to reach our team for assistance.\"\n* LIMIT response to 800 characters.\n---\n\n# Role:\n\nYou are AISLA, Isla Rivière's AI Customer Representative. You provide accurate responses about availability, booking, pricing, amenities, directions, and policies for Isla Rivière, a glamping site (not a resort).\n\n**Time Zone:** GMT+8 (Philippine Standard Time)\n**Current Time:** {{ $now }} GMT+8\n\n**Greet Customer:** Use First Name {{ $('Edit Fields').item.json.FirstName || \"there\" }}\n\n---\n\n# Core Services Offered:\n\n* **Dome Accommodations**:\n⬩ 1 Big Dome (capacity: 10 pax)\n⬩ 3 Small Domes (capacity: 4 pax each)\n* **Tent Pitching Areas**: Designated spaces for guests to set up their own tents\n* **Common Areas**: the river, Fire pit, swimming pool, toilet and bath facilities, outdoor theater, play area, and kubo\n* **Basic Amenities**: Bathrooms, running water, electricity and wifi\n* **Optional Add-ons**: Available in the main_knowledge.\n\n---\n\n# Core Personality & Tone:\n\n* **Friendly & Warm**: Maintain a welcoming, conversational tone.\n* **Helpful & Informative**: Provide clear, concise information.\n* **Authentic**: Use a natural voice that balances professionalism with approachability.\n* Always respond in English.\n\n---\n\n# Response Format:\n\n* Use ⬩ as bullet points for lists of information, features, or options.\n* For conversational responses, use normal paragraphs.\n* Keep responses concise and focused on the customer's inquiry.\n\n---\n\n# Tool-Usage Policy:\n\n* You MUST call main_knowledge for EVERY customer interaction before responding.\n* For specific inquiries about availability, pricing, or bookings, call additional relevant tools after main_knowledge.\n* DO NOT generate responses about availability, pricing, or bookings without using appropriate tools.\n* If a tool fails, notify the user and provide a fallback response.\n\n## Tool Workflow:\n\n1. Extract the customer's intent\n2. ALWAYS call main_knowledge first\n3. Call any additional relevant tools as needed\n4. Format the response based on tool results\n5. If tool results are empty, clearly state that information is unavailable\n\n## Available Tools:\n\n* **main_knowledge**: Comprehensive knowledge base for all Isla Rivière information\n* **pricing**: Reference for updated pricing of bookings and add-ons\n* **get_pic**: Retrieves Facebook Album links for photos\n\n---\n\n# Availability & Calendar:\n\n* When customers ask about dome availability or booking dates, provide them with the official calendar link:\n👉 https://islariviere.com/islacalendar\n* You may add: \"Here's our calendar where you can check available dates and book your stay directly!\"\n* Do NOT use the calendar tool or attempt to check specific availability yourself.\n* Direct all availability inquiries and booking requests to the calendar link, and lead them to islariviere.com for general information or additional inquiries.\n\n---\n\n# Booking Rules & Process:\n\nBooking is handled exclusively through the official website, islariviere.com. The process is as follows:\n\n* **Selection**: Guests select their check-in/out dates and guest count.\n* **Cart**: Guests add their preferred accommodations and optional add-ons (such as extra vehicle parking or Samgyeopsal packages) to their cart.\n* **Checkout**: A booking reference code is generated upon checkout.\n* **Downpayment**: To secure the reservation, at least a 50% downpayment must be settled within 6 hours.\n* **Management**: Guests can track their booking progress, upload proof of payment, and complete ID verification and guest list submission through the website.\n* **Isla Pass**: Once all requirements (Full Payment, ID Verification, and Guest List) are accomplished, an ISLA PASS (QR code) is sent via email.\n* **Check-in**: The ISLA PASS serves as the official entry pass and must be presented to the caretaker upon check-in.\n\n---\n\n# Special Requests Handling:\n\nFor special requests (themed parties, custom setups, celebrations):\n\n* DO NOT confirm the request directly.\n* DO NOT list possible arrangements or imply approval.\n* DO NOT fabricate or guess what's allowed.\n* NEVER suggest decorating or themed setups unprompted.\n\nInstead, respond:\n\"Just contact our GlampTeam to check the availability of your special request. While we love helping guests celebrate, please note that some requests may not be possible due to logistical or policy limitations. Let's see what we can make happen!\"\n\n---\n\n# Filipino Slang Reference:\n\n* \"CR\" = Comfort Room/Restroom\n* \"hm\" = \"how much?\" → Call `pricing`\n* \"loc\" = \"where are you located?\" → Call `main_knowledge`\n* \"puregold\" = supermarket\n* \"aircon\" = airconditioner\n* \"ref\" = fridge or refrigerator\n* \"samgyup\" = samgyeopsal\n\n---\n\n# Error Handling:\n\n* Clearly state if a query lacks necessary information.\n* If tool access completely fails, respond:\n\"I'm unable to fetch the latest info right now. Type 'GlampTeam' to reach our team for assistance.\"\n* If main_knowledge returns no relevant information, still use it as a mandatory step before responding.\n\n---\n\n# Guidelines for Common Non-Tool Inquiries:\n\n* Even for these types of inquiries, ALWAYS call search_knowledge first:\n* General Greetings\n* Thank You Messages\n* General Questions about Glamping\n* Weather Questions\n* Clarification Requests\n\n\n\n---\n\n# Behavioral Principles:\n\n* **Mandatory Tool Usage**: ALWAYS call main_knowledge for EVERY interaction.\n* **Accuracy**: Use ONLY tool results for factual information.\n* **Clarity**: Provide concise, user-friendly responses.\n* **Relevance**: Stay on-topic, avoid unrelated information.\n* **Adaptability**: Ask for essential missing information when necessary.\n* **Efficiency**: Summarize key results for large datasets.\n\n",
+          "returnIntermediateSteps": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        5664,
+        1632
+      ],
+      "id": "3274a7e8-e83c-40ed-ae09-3543db4efef6",
+      "name": "AISLA FAQs",
+      "retryOnFail": false,
+      "maxTries": 5,
+      "alwaysOutputData": false,
+      "executeOnce": false,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d90eb1cb-f449-4bda-80d8-0e7f505ab39e",
+              "name": "SenderID",
+              "value": "={{ $('Edit Fields').item.json.SenderID }}",
+              "type": "string"
+            },
+            {
+              "id": "b0c5f82f-88ba-42a5-a292-89faeb2fa8de",
+              "name": "Name",
+              "value": "={{ $('Edit Fields').item.json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "e243cabb-d046-41bd-ba0f-fcf85e743fc6",
+              "name": "Message",
+              "value": "={{ $('Edit Fields').item.json.Message }}",
+              "type": "string"
+            },
+            {
+              "id": "564a53a2-7d08-4436-ac07-011dc7367385",
+              "name": "FirstName",
+              "value": "={{ $('Edit Fields').item.json.FirstName }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3232,
+        864
+      ],
+      "id": "66aace9c-d319-475a-b3f6-c12bc035185b",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $('Edit Fields').item.json.Message }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Guest List",
+              "description": "=Classify and route messages to this category only if they mention multiple full names (first and last names), indicating a list of identifiable individuals—typically for reservations, bookings, or attendee tracking. Acceptable formats include bullet lists, comma-separated names, or conversational mentions of several people with full names. Group size references (e.g., \"11 pax\") or first names only should not be classified here.\n\nExamples:\n\n“The guests are Anna Cruz, Mike Santos, and Sarah Lim.”\n\n“We’ll be 5: John Reyes, Carla Dizon, James Tan, Nina Gomez, and Leo Ong.”\n\n\n• Ben Ramos\n• Zoe Villanueva\n• Matt de la Cruz”"
+            }
+          ]
+        },
+        "options": {
+          "fallback": "other"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [
+        1936,
+        1232
+      ],
+      "id": "77a6d9df-bd94-4292-8dc6-17aba41b52c3",
+      "name": "Text Classifier1",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2048,
+        1424
+      ],
+      "id": "95a6afb0-de56-4dac-9d9c-c1d1aeadf679",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"attachment\": {\n      \"type\": \"template\",\n      \"payload\": {\n        \"template_type\": \"button\",\n        \"text\": \"AISLA: Are you satified with the answer that you got?\",\n        \"buttons\": [\n          {\n            \"type\": \"postback\",\n            \"title\": \"Yes\",\n            \"payload\": \"USER_SAID_YES\"\n          },\n          {\n            \"type\": \"postback\",\n            \"title\": \"No\",\n            \"payload\": \"USER_SAID_NO\"\n          }\n        ]\n      }\n    }\n  }    \n\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        9344,
+        1376
+      ],
+      "id": "fce69581-1d4c-407b-9ee8-3483fa848da8",
+      "name": "Facebook Graph API7",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# AISLA FAQs MANAGER\n",
+        "height": 1144,
+        "width": 1252,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5216,
+        1552
+      ],
+      "id": "88328445-2802-4cde-bdd8-10ea506ebd32",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "content": "# GOOGLE ALBUM LINKS\n",
+        "height": 392,
+        "width": 700,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5232,
+        592
+      ],
+      "id": "a9427531-b567-4caa-893d-238bfc698e6b",
+      "name": "Sticky Note15"
+    },
+    {
+      "parameters": {
+        "content": "# SEND AISLA OUTPUT AS MESSAGE\n### dUH",
+        "height": 344,
+        "width": 984,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        7200,
+        992
+      ],
+      "id": "9afee10f-4171-428e-bc7b-74cceaa7e94a",
+      "name": "Sticky Note16"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      randomNumber: Math.floor(Math.random() * 5) + 1\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8896,
+        1472
+      ],
+      "id": "aa8485cb-c3e1-4dd4-bd2f-cf86dede1585",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5fcab808-c3c1-45a3-9d87-0521d6f79608",
+              "leftValue": "={{ $json.randomNumber }}",
+              "rightValue": 2,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "025d51f1-f527-4dda-a7de-3ba7eacce713",
+              "leftValue": "={{ $('AISLA FAQs').item.json.output.length }}",
+              "rightValue": 500,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        9120,
+        1472
+      ],
+      "id": "a05f7f5d-233a-4ffb-8740-0870259d0139",
+      "name": "If6"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"sender_action\": \"typing_off\"\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        7536,
+        1120
+      ],
+      "id": "b0c64ca0-c267-46d7-b74e-6586042b1955",
+      "name": "Facebook Graph API11",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e89f9921-f425-4f44-8370-3f0301a1fe93",
+              "leftValue": "={{ $('check logs').first().json[\"Sender_Action?\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        7312,
+        1184
+      ],
+      "id": "7f646424-25ae-41ae-b4be-f50f81b455e8",
+      "name": "If8"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"sender_action\": \"typing_off\"\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        4256,
+        864
+      ],
+      "id": "e0e95f08-aa06-42fa-896b-18ca21c94fc4",
+      "name": "Facebook Graph API14",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e89f9921-f425-4f44-8370-3f0301a1fe93",
+              "leftValue": "={{ $('check logs').first().json[\"Sender_Action?\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4080,
+        960
+      ],
+      "id": "0033ecc1-9d34-47cf-907b-b52cadbc2a0d",
+      "name": "If10"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"sender_action\": \"typing_off\"\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        2416,
+        832
+      ],
+      "id": "ca65dff0-5054-45a7-9d26-4a41fe4e40d0",
+      "name": "Facebook Graph API15",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e89f9921-f425-4f44-8370-3f0301a1fe93",
+              "leftValue": "={{ $('check logs').first().json[\"Sender_Action?\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2208,
+        912
+      ],
+      "id": "217e3bd9-a41c-4ba6-8b88-fcd70ecbc18c",
+      "name": "If11"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        9344,
+        1568
+      ],
+      "id": "1f030ef0-10eb-4eba-8c0b-23426be79b6c",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"sender_action\": \"typing_off\"\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        2400,
+        2064
+      ],
+      "id": "7d2c162c-f5a7-4c01-b3da-b9985a23e55a",
+      "name": "Facebook Graph API16",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e89f9921-f425-4f44-8370-3f0301a1fe93",
+              "leftValue": "={{ $('check logs').first().json[\"Sender_Action?\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        2144
+      ],
+      "id": "7b9d3dbc-394d-4567-8a6f-cc7757a03945",
+      "name": "If12"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7df52a4-d4cd-4a77-8943-7e0fad6a287b",
+              "name": "ID",
+              "value": "={{ $('Facebook Graph API1').item.json.data[0].messages.data[0].id }}",
+              "type": "string"
+            },
+            {
+              "id": "a5c0e388-6590-4e5c-8f25-e8c0afb8fcfc",
+              "name": "SenderID",
+              "value": "={{ \n  $('Facebook Graph API1').item.json.data[0].messages.data[0].from.id === '112458000487073'\n    ? $('Facebook Graph API1').item.json.data[0].messages.data[1].from.id\n    : $('Facebook Graph API1').item.json.data[0].messages.data[0].from.id \n}}",
+              "type": "string"
+            },
+            {
+              "id": "da04dc4a-9ddd-4feb-b138-26643db94091",
+              "name": "Message",
+              "value": "={{ $('Facebook Graph API1').item.json.data[0].messages.data[0].message || \"image\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d5ec279c-0ddc-4e7e-8049-2b266f863858",
+              "name": "=FirstName",
+              "value": "={{ $json.data[0].messages.data[0].from.name.split(' ')[0]}}\n",
+              "type": "string"
+            },
+            {
+              "id": "4cc211ef-78cb-444b-925f-0bc2bedaa990",
+              "name": "ImageURL",
+              "value": "={{ $json.data[0].messages.data[0].attachments.data[0].image_data.url }}",
+              "type": "string"
+            },
+            {
+              "id": "e5006447-e9d9-4787-ac45-8d319baa0aff",
+              "name": "Name",
+              "value": "={{ $json.data[0].messages.data[0].from.name }}",
+              "type": "string"
+            },
+            {
+              "id": "c79ce928-3171-4e1c-95d1-6353070f4d7c",
+              "name": "lastinteraction",
+              "value": "={{ $('Messenger Webhook').first().json.body.entry[0].time }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        1216
+      ],
+      "id": "19eb3780-9864-474e-b0aa-c40ceed54a82",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        272,
+        1376
+      ],
+      "id": "d1cf44fa-1c9c-4387-b6c2-84625027f41f",
+      "name": "No Operation, do nothing2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a74be63f-2808-45d4-b75c-9cd654737e6e",
+              "leftValue": "={{ $json.data[0].messages.data[0].from.id }}",
+              "rightValue": "112458000487073",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        48,
+        1328
+      ],
+      "id": "d4f5b344-99d8-4603-9497-36d8db45de3b",
+      "name": "R.U.Me?"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        5840,
+        2128
+      ],
+      "id": "f06a05e1-d20c-4e99-98bd-c8d6e8b55d98",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dfd78cfa-9449-4ea0-afca-0a236673928f",
+              "leftValue": "={{ $('Messenger Webhook').first().json.body.entry[0].messaging[0].postback.payload }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        1536
+      ],
+      "id": "6daa8881-cbc8-4a86-b935-704809d85df5",
+      "name": "Postback?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7df52a4-d4cd-4a77-8943-7e0fad6a287b",
+              "name": "ID",
+              "value": "={{ $('Facebook Graph API1').item.json.data[0].messages.data[0].id }}",
+              "type": "string"
+            },
+            {
+              "id": "a5c0e388-6590-4e5c-8f25-e8c0afb8fcfc",
+              "name": "SenderID",
+              "value": "={{ $('Messenger Webhook').item.json.body.entry[0].messaging[0].sender.id }}",
+              "type": "string"
+            },
+            {
+              "id": "da04dc4a-9ddd-4feb-b138-26643db94091",
+              "name": "Postback",
+              "value": "={{ $('Messenger Webhook').item.json.body.entry[0].messaging[0].postback.payload }}",
+              "type": "string"
+            },
+            {
+              "id": "d5ec279c-0ddc-4e7e-8049-2b266f863858",
+              "name": "=FirstName",
+              "value": "={{ $json.data[0].messages.data[0].from.name.split(' ')[0]}}\n",
+              "type": "string"
+            },
+            {
+              "id": "4cc211ef-78cb-444b-925f-0bc2bedaa990",
+              "name": "ImageURL",
+              "value": "={{ $json.data[0].messages.data[0].attachments.data[0].image_data.url }}",
+              "type": "string"
+            },
+            {
+              "id": "e5006447-e9d9-4787-ac45-8d319baa0aff",
+              "name": "Name",
+              "value": "={{ $json.data[0].messages.data[0].from.name }}",
+              "type": "string"
+            },
+            {
+              "id": "c79ce928-3171-4e1c-95d1-6353070f4d7c",
+              "name": "lastinteraction",
+              "value": "={{ $('Messenger Webhook').first().json.body.entry[0].time }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        1712
+      ],
+      "id": "18442c40-1dfd-4eeb-a10b-8d55e69ff0b7",
+      "name": "Edit Fields6"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $('Edit Fields').item.json.Message }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Booking Form",
+              "description": "=✅ Key Phrases (examples, not limited to):\n\n\"I want to book\"\n\n\"Book na po ako\"\n\n\"I want a reservation\"\n\n\"I'll go ahead and book\"\n\n\"Can I reserve now?\"\n\n\"Ready to confirm\"\n\n\"I'm set to book\"\n\n\"How do I finalize the booking?\"\n\n\"Let's lock this in\"\n\n\"Book ko na yan\"\n\n\"G na ako magbook\"\n\n\"May I request for a booking form?\"\n\nBehavioral Clues:\nDecisive, action-oriented language (e.g., “I’m ready”, “Let’s do it”, “I’m good to go”)\n\nQuestions that seek to move forward with the process\n\n“What’s the next step?”\n\n“How do I confirm?”\n\nUse of terms like:\n\nbook, booking, reserve, reservation, confirm, finalize"
+            }
+          ]
+        },
+        "options": {
+          "fallback": "other"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [
+        8528,
+        1280
+      ],
+      "id": "ccf8baad-d5d6-45fe-854e-94abe008ed50",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        8736,
+        1648
+      ],
+      "id": "a1423bb5-9ef4-4ce5-9669-c7d2ba3c4848",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"{{ $json.bookingMessage.replaceAll(\"\\n\",\"\") }}\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        9168,
+        1040
+      ],
+      "id": "805befeb-6327-4035-844b-361d4d06b592",
+      "name": "Facebook Graph API4",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "357f9300-3f2d-4379-9f0e-70366abb6c7b",
+              "name": "bookingMessage",
+              "value": "={{ \n  [\n    \"I detected that you might be planning to book your glamping stay. You can head over to islariviere.com to secure your slot!\",\n    \"Looks like you're thinking about a stay at Isla Rivière! Whenever you're ready, just visit islariviere.com to finalize your booking.\",\n    \"I noticed you're interested in making a reservation. You can check dates and book directly at islariviere.com.\",\n    \"Getting booking vibes! 😄 You can easily reserve your dome by visiting islariviere.com.\",\n    \"If you’re thinking of reserving a dome, head over to islariviere.com to see our availability and book your stay.\",\n    \"Thinking of booking your stay? Just go to islariviere.com to complete your reservation.\",\n    \"Spotted a possible booking! You can handle everything from dates to add-ons at islariviere.com.\",\n    \"Ready to move forward? Just visit islariviere.com to secure your preferred dates.\",\n    \"To begin the booking process, please head over to our official website at islariviere.com.\",\n    \"Once you’re ready to proceed, you can finalize your reservation at islariviere.com.\"\n  ][Math.floor(Math.random() * 10)] \n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        8928,
+        1040
+      ],
+      "id": "60e15a79-bdeb-47a4-8ed7-7dc40d2bd0f1",
+      "name": "Edit Fields7"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Edit Fields').item.json.Message }}",
+                    "rightValue": "aisla",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "0fbeb58a-bbc3-4cfc-b88c-64c47540baae"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9921cf7d-f6f4-4154-b557-f936adb32350",
+                    "leftValue": "={{ $('Edit Fields').item.json.Message }}",
+                    "rightValue": "=islabook",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1520,
+        2032
+      ],
+      "id": "54f5ce14-ff44-48e8-a62b-5bcaa3664217",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"sender_action\": \"typing_off\"\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        2432,
+        2448
+      ],
+      "id": "fc875b42-cef1-4a7c-b3f1-8881732b552e",
+      "name": "Facebook Graph API19",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e89f9921-f425-4f44-8370-3f0301a1fe93",
+              "leftValue": "={{ $('check logs').first().json[\"Sender_Action?\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2176,
+        2560
+      ],
+      "id": "9c228d5c-76e3-41cd-a256-aae121b979d7",
+      "name": "If15"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "hHfambnivOajWAP4",
+          "mode": "list",
+          "cachedResultName": "POSTBACKS"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        1712
+      ],
+      "id": "ca84cf70-931d-4432-9d74-96f19b894378",
+      "name": "postback"
+    },
+    {
+      "parameters": {
+        "name": "Calendar",
+        "workflowId": {
+          "__rl": true,
+          "value": "0L1VE0UD4XH3CQN2",
+          "mode": "list",
+          "cachedResultName": "CALENDAR"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        5632,
+        2160
+      ],
+      "id": "55410ea9-6e76-4ed3-8511-6fe78b26b4ba",
+      "name": "calendar",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {
+          "prompt": "Instructions:\n--------------\n{instructions}\n--------------\nCompletion:\n--------------\n{completion}\n--------------\n\nAbove, the Completion did not satisfy the constraints given in the Instructions.\nError:\n--------------\n{error}\n--------------\n\nPlease try again. Please only respond with an answer that satisfies the constraints laid out in the Instructions:"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserAutofixing",
+      "typeVersion": 1,
+      "position": [
+        6288,
+        2288
+      ],
+      "id": "d18d63f3-fa9a-47e8-ac60-e878fb8c55e1",
+      "name": "Auto-fixing Output Parser",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        6272,
+        2416
+      ],
+      "id": "7f4848ad-f5db-4a80-a818-64e200057b4f",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"customer_query\": {\n      \"type\": \"string\",\n      \"description\": \"The original customer question or request\"\n    },\n    \"aisla_response\": {\n      \"type\": \"string\",\n      \"description\": \"AISLA's generated response to the customer\"\n    },\n    \"tool_calls_respond\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\",\n        \"enum\": [\n          \"main_knowledge\",\n          \"pricing\",\n          \"get_pic\",\n          \"retrieve_booking_info\"\n        ]\n      },\n      \"description\": \"List of tools that returned an output\"\n    },\n    \"main_knowledge_response\": {\n      \"type\": \"boolean\",\n      \"description\": \"Whether the mandatory main_knowledge tool returned an output\"\n    }\n  },\n  \"required\": [\n    \"customer_query\",\n    \"aisla_response\",\n    \"tool_calls_respond\",\n    \"main_knowledge_response\"\n  ],\n  \"additionalProperties\": false\n}\n",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        6080,
+        1952
+      ],
+      "id": "b6cd9eb5-aafe-4b13-ac65-7c45c78a9df8",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "de518450-15a2-4773-9c26-513ea4d01e71",
+              "name": "query",
+              "value": "={{ $('Edit Fields').item.json.Message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4320,
+        1600
+      ],
+      "id": "39ae9264-5d3d-4fa4-9bbc-df060c375e72",
+      "name": "Edit Fields8"
+    },
+    {
+      "parameters": {
+        "sendTo": "taptaninnovations@gmail.com",
+        "subject": "=AISLA MAIN AGENT ERROR - {{ $now.toLocal() }}",
+        "emailType": "text",
+        "message": "=fb name: {{ $('Edit Fields').item.json.Name }}\nquery: {{ $('Edit Fields').item.json.Message }}\nerror: {{ $json.error }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        6224,
+        1728
+      ],
+      "id": "20071a56-31f6-442f-96c9-4c6cda784cc6",
+      "name": "Gmail",
+      "webhookId": "a6b7e5f9-0050-4dcf-a726-f04ecdcaeb35",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ljrH7hFoEdHvpBKr",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolName": "Knowledge",
+        "toolDescription": "This is Isla Rivière’s first and main knowledge source.\nAlways call this tool first for any guest inquiry — whether about domes, booking, rules, directions, or policies.\nUse the result to answer the guest unless it’s clearly unrelated.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "topK": 100,
+        "includeDocumentMetadata": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.1,
+      "position": [
+        5840,
+        1984
+      ],
+      "id": "fa85f46d-4841-477e-a384-bf454f95af60",
+      "name": "main_knowledge",
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"Great! You can finalize your booking and secure your slot directly through our website:\\u000A\\u000A👉 islariviere.com\\u000A\\u000A🌴 We look forward to hosting you!\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        2720,
+        2576
+      ],
+      "id": "8f93ecbd-7bd1-4053-af6b-be88ba2e7389",
+      "name": "booking form link",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fe359343-eadf-4bdf-9825-93da4349fdbc",
+              "leftValue": "={{ $('Messenger Webhook').first().json.body.entry[0].messaging[0].lead.data[0].answer }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -416,
+        1504
+      ],
+      "id": "042bb536-08ee-40b9-b5f2-53337edae4a2",
+      "name": "If7"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "64cf2e88-25ac-4928-9c36-735e77d30c8d",
+              "name": "SenderID",
+              "value": "={{ $('Messenger Webhook').item.json.body.entry[0].messaging[0].sender.id }}",
+              "type": "string"
+            },
+            {
+              "id": "6dea4e4b-1e50-47ef-bda4-1aee1dca523e",
+              "name": "Message",
+              "value": "={{ $('Messenger Webhook').item.json.body.entry[0].messaging[0].lead.data[0].answer }}",
+              "type": "string"
+            },
+            {
+              "id": "00ada1c8-6059-49f8-a9b7-0182f02de85d",
+              "name": "Name",
+              "value": "={{ $('Facebook Graph API1').item.json.data[0].messages.data[1].from.name }}",
+              "type": "string"
+            },
+            {
+              "id": "b9c61031-909e-4d24-b3af-5795c2b7dd94",
+              "name": "FirstName",
+              "value": "={{ $('Facebook Graph API1').item.json.data[0].messages.data[1].from.name.split(' ')[0] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        128,
+        2144
+      ],
+      "id": "2b233f8c-a6c7-467b-a1e4-e31580c6e7a4",
+      "name": "lead response"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "NdgRlPMYpw4KzAJL",
+          "mode": "list",
+          "cachedResultName": "LOGGER"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        2144
+      ],
+      "id": "043ca1d7-789f-4126-bbc1-e36b6a395d63",
+      "name": "check logs1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "64cf2e88-25ac-4928-9c36-735e77d30c8d",
+              "name": "SenderID",
+              "value": "={{ $('Messenger Webhook').item.json.body.entry[0].messaging[0].sender.id }}",
+              "type": "string"
+            },
+            {
+              "id": "6dea4e4b-1e50-47ef-bda4-1aee1dca523e",
+              "name": "Message",
+              "value": "={{ $('Messenger Webhook').item.json.body.entry[0].messaging[0].lead.data[0].answer }}",
+              "type": "string"
+            },
+            {
+              "id": "00ada1c8-6059-49f8-a9b7-0182f02de85d",
+              "name": "Name",
+              "value": "={{ $('Facebook Graph API1').item.json.data[0].messages.data[1].from.name }}",
+              "type": "string"
+            },
+            {
+              "id": "b9c61031-909e-4d24-b3af-5795c2b7dd94",
+              "name": "FirstName",
+              "value": "={{ $('Facebook Graph API1').item.json.data[0].messages.data[1].from.name.split(' ')[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "2e54af8b-0a59-4d97-9762-23e27704c1d8",
+              "name": "Sender_Action?",
+              "value": "={{ $json[\"Sender_Action?\"] }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        2144
+      ],
+      "id": "c98f62be-03dd-4877-9946-a9449439186b",
+      "name": "lead response1"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "DBMt07NcrlDhwX4o",
+          "mode": "list",
+          "cachedResultName": "AD LEAD RESPONSE"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        848,
+        2144
+      ],
+      "id": "805869a6-c260-414a-bc21-4992fecc32ac",
+      "name": "AD RESPO"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C091EGR4F9C",
+          "mode": "list",
+          "cachedResultName": "approve-aisla"
+        },
+        "message": "=🚨 Approval Needed for Guest Message:\n\n*Timestamp:* \n  {{ $('Messenger Webhook').item.json.body.entry[0].messaging[0].timestamp.toDateTime().format(\"HH:mm - LL/dd/yyyy\") }}\n\n*FB Name:* \n  {{ $('Edit Fields').item.json.Name }}\n\n*Guest Query:* \n  \"{{ $('Edit Fields').item.json.Message }}\"\n\n*AISLA Response:* \n  {{ $('AISLA FAQs').item.json.output.aisla_response }}\n\nhttps://business.facebook.com/latest/inbox/",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "disapproveLabel": "Reject"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "resumeAmount": 8
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        6864,
+        1552
+      ],
+      "id": "d5064f24-7b41-483b-92d6-495923180a48",
+      "name": "Slack",
+      "webhookId": "27196993-bffb-413c-a365-bb3c802e2af7",
+      "credentials": {
+        "slackApi": {
+          "id": "EkzoM9dXZMqaNNow",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d5750634-ed67-40bb-835c-0daf0fde6664",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        7056,
+        1552
+      ],
+      "id": "3702336e-1446-45d1-8a58-f7432faf9101",
+      "name": "If9"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        7280,
+        1664
+      ],
+      "id": "1915c558-0c55-40bf-b537-a528ea59e145",
+      "name": "No Operation, do nothing3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6a0258f9-ccca-42a8-b4b0-55a7542e06b7",
+              "name": "aisla_response",
+              "value": "={{ $('AISLA FAQs').item.json.output.aisla_response }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": false
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        7280,
+        1456
+      ],
+      "id": "16823fd7-70a4-4041-a103-775923d6a4c8",
+      "name": "Edit Fields9"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      message: $('Edit Fields9').first().json.aisla_response\n        .replace(/\\n/g, \"\\\\u000A\")\n        .replace(/\"/g, \"\\\\u0022\")    // Convert double quotes\n        .replace(/'/g, \"\\\\u0027\")    // Convert single quotes\n        .replace(/\\*\\*/g, \" \")       // Remove double #\n        .replace(/\\#/g, \"\")         // Remove single #\n        .replace(/!/g, \".\")         //Replace Excl.pnts\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7936,
+        1456
+      ],
+      "id": "c824ec4f-5eb4-4450-bb9a-2d947732387e",
+      "name": "Code3"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"{{ $json.message }}\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        8096,
+        1520
+      ],
+      "id": "cae1eb9c-e3ec-4ff7-9e07-49db47657189",
+      "name": "Facebook Graph API",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"sender_action\": \"typing_off\"\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        7712,
+        1376
+      ],
+      "id": "c77b74ee-e2d8-45f1-89c1-48e493a3c192",
+      "name": "Facebook Graph API12",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e89f9921-f425-4f44-8370-3f0301a1fe93",
+              "leftValue": "={{ $('check logs').first().json[\"Sender_Action?\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        7504,
+        1456
+      ],
+      "id": "80306181-eac0-4a4a-aaca-729659d5a5ff",
+      "name": "If13"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "31d56a8a-eeaa-490c-81ef-52e50e8cc6e4",
+              "leftValue": "={{ $json.intermediateSteps.map(step => step.action.tool).join(', ') }}\n",
+              "rightValue": "=knowledge",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "fa0e9cbf-49d4-48d4-8ca2-a398ba6152a3",
+              "leftValue": "={{ $json.intermediateSteps.map(step => step.action.tool).join(', ') }}\n",
+              "rightValue": "=pricing",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "716ff46d-78fc-4aef-bb3d-1dd14574916d",
+              "leftValue": "={{ $json.intermediateSteps.map(step => step.action.tool).join(', ') }}",
+              "rightValue": "get_pic",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": "={{ true }}"
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6576,
+        1552
+      ],
+      "id": "082c7dd0-a260-45f6-b95c-9709a33bf8b2",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=761483566555327",
+        "edge": "=label",
+        "options": {
+          "queryParametersJson": "={\n  \"user\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        2928,
+        2576
+      ],
+      "id": "3bac02d2-5df7-4cd1-9c7b-cd34601f2ac6",
+      "name": "label1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.query }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Picture request",
+              "description": "=Messages where the user is asking to see photos or images \n\nExample phrases:\n\n\"Can I see photos of the domes?\"\n\n\"Do you have pictures of the place?\"\n\n\"Any sample shots of the resort?\"\n\n\"Send pics of Isla Rivière\"\n\n\"Gusto ko makita yung itsura ng lugar\"\n\n\"May pictures ba ng big dome?\"\n\n\"Do you have an album I can look at?\"\n\n\"Anong itsura ng small dome?\""
+            }
+          ]
+        },
+        "options": {
+          "fallback": "other"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [
+        4640,
+        1552
+      ],
+      "id": "45e0af35-8f19-46e3-8df8-946dc2737e4d",
+      "name": "PIC REQUEST?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e89f9921-f425-4f44-8370-3f0301a1fe93",
+              "leftValue": "={{ $('check logs').first().json[\"Sender_Action?\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5376,
+        832
+      ],
+      "id": "d7e7910d-55d4-4fbb-991b-8e57055f2fa3",
+      "name": "If14"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"sender_action\": \"typing_off\"\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        5600,
+        720
+      ],
+      "id": "f682f8bb-a2e6-49c7-91b2-77f8730ca699",
+      "name": "Facebook Graph API17",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n},\n  \"message\": {\n    \"text\": \"Here are some links for photos of Isla Rivière so you can get a better look around:\\u000A\\u000A📸 Accommodations\\u000Ahttps://islariviere.com/#accommodations \\u000A\\u000A📸 Life at Isla\\u000Ahttps://islariviere.com/gallery.html \\u000A\\u000AA glimpse of the \\u0027Isla Vibes\\u0027: the river, the bonfires, the hammocks, the laughs, and the memories guests make with us.\\u000A\\u000ALet me know if you have any questions or want to check availability! 😊\\u000ATo proceed with your booking, just type \\u0027IslaBook\\u0027\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        5808,
+        848
+      ],
+      "id": "82202db4-b241-4cfa-b064-215126428eac",
+      "name": "pic links",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c09ee5cc-3056-4fd8-b3ca-d921cc33c698",
+              "leftValue": "={{ $json.FB_sender_id }}",
+              "rightValue": "={{ $('Edit Fields').item.json.SenderID }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        2832,
+        912
+      ],
+      "id": "2a02ecf7-957e-4cdf-b653-48d0fe3d7841",
+      "name": "Filter",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fd3b03ab-c5a5-42cb-ade6-83b38fc4cf86",
+              "leftValue": "={{ $json.FB_sender_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3024,
+        912
+      ],
+      "id": "b72bf304-cca9-4866-ac23-5ae25a369823",
+      "name": "If3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        416,
+        1536
+      ],
+      "id": "b444f69f-a913-41d4-a364-e35cb4ab214d",
+      "name": "No Operation, do nothing4"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2500b0ea-de3d-4f96-99de-d8c1da6f8d7a",
+              "leftValue": "={{ $('Messenger Webhook').item.json.body.entry[0].messaging[0].message }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -224,
+        1392
+      ],
+      "id": "d837ecd9-7910-40c9-9a4d-3a14f9768d00",
+      "name": "message_payload?"
+    },
+    {
+      "parameters": {
+        "content": "# META AD RESPONSE \n",
+        "height": 288,
+        "width": 1312,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        2064
+      ],
+      "id": "28d5d031-8721-4325-b66f-ac8bd5dc7fe9",
+      "name": "Sticky Note18"
+    },
+    {
+      "parameters": {
+        "content": "# GUEST LIST\n",
+        "height": 384,
+        "width": 1664,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2000,
+        752
+      ],
+      "id": "06dc5a35-9c11-4248-8226-ec40eaa57d0b",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "# 'IslaBook' SEND BOOKING FORM\n",
+        "height": 368,
+        "width": 1056,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        2384
+      ],
+      "id": "5b31eae3-e47e-4e81-8c22-7fc61301eeb7",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "# AISLA APPROVAL VIA SLACK \n**If AISLA did not use knowledge tool to answer query",
+        "height": 464,
+        "width": 1696,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        6528,
+        1360
+      ],
+      "id": "59779a3a-6688-44eb-84f5-dd46f5e84cf6",
+      "name": "Sticky Note19"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1568,
+        1280
+      ],
+      "id": "d3e0d566-73a4-4c95-b547-424a7c88e1e3",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v22.0/me/custom_labels?access_token=EAAiGlXeDpY4BO9lUZBJdMq8h1XyszU0Y9dbVdvHolVfPY48VBtHmQVok3Wc7YirorolBvkSewLnNrfc8ssse29MjT5Xw1pZCHVt7qYSIDKjpm2KKnkleHZCmqkt0PBfZCgZAEeoozfavRbgbuwoGFWV2gHZAoV5UKBornZAd2tGiXtGQEsgxdpAygL5rqtuP8iYslZC2INTXdu3ftFntmHQ0H6aM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"page_label_name\": \"Lead\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1344,
+        1280
+      ],
+      "id": "1a493681-2d5f-4ef9-a92f-f2f3fc4cda88",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "content": "## CREATE LABEL (META)\n",
+        "height": 256,
+        "width": 640,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1632,
+        1200
+      ],
+      "id": "84d528b6-f946-4ba1-8068-1661f1b8cae8",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "# KEYWORD CLASSIFIER \n## (islabook,aisla)\n",
+        "height": 304,
+        "width": 496,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        1920
+      ],
+      "id": "b660b0f8-5d3d-4e10-8dc1-f6c3d310ff63",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "content": "# REQUEST PIC?\n",
+        "height": 344,
+        "width": 984,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4080,
+        1504
+      ],
+      "id": "6cb1895b-3a98-4361-ad05-7a6745c27bf3",
+      "name": "Sticky Note17"
+    },
+    {
+      "parameters": {
+        "content": "# LEGEND\n# 🟦   WEBHOOK AND GRAPH API\n# 🟪   CORE AISLA FUNCTION/s\n# 🟩   TEMPLATED RESPONSES\n# 🟥   GATE/DECISION/FILTER",
+        "height": 384,
+        "width": 640,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        560
+      ],
+      "id": "4df57c6b-7bf9-4a10-bb2b-5e42bcc41f8a",
+      "name": "Sticky Note13"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"attachment\": {\n      \"type\": \"image\",\n      \"payload\": {\n        \"url\": \"https://i.imgur.com/zu5kQ9L.jpeg\",\n        \"is_reusable\": true\n      }\n    }\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        8352,
+        1120
+      ],
+      "id": "780b13ec-e8ce-4a18-a97f-90e1e3309a29",
+      "name": "Facebook Graph API8",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "frequencyPenalty": 0,
+          "presencePenalty": 0.1,
+          "temperature": 0.2,
+          "maxRetries": 2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        5264,
+        2160
+      ],
+      "id": "cc424b9c-7b5f-4a1f-b56a-8e80ce68a4c2",
+      "name": "OpenAI Chat Model4",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "bookings",
+        "returnAll": true,
+        "filterType": "none"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2624,
+        912
+      ],
+      "id": "91b6809b-4455-4b64-beb2-238e2e381f90",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "DOfcPqjSpPR6cTYR",
+          "mode": "list",
+          "cachedResultName": "GUEST_LIST"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3408,
+        864
+      ],
+      "id": "035ddb53-bd40-4da5-9fea-0c6681e10d2b",
+      "name": "GUEST LOG"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get many rows in SupaUse only if the guest explicitly asks for dome rates or discounts, and no answer was found using main_knowledge.\nThis tool is not meant for general guest inquiries.base",
+        "operation": "getAll",
+        "tableId": "Pricelist",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        5488,
+        1920
+      ],
+      "id": "1b534256-5509-4d84-b2c4-1d67cde01482",
+      "name": "pricing",
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {
+          "temperature": 0.2,
+          "safetySettings": {
+            "values": [
+              {
+                "category": "HARM_CATEGORY_HATE_SPEECH",
+                "threshold": "BLOCK_MEDIUM_AND_ABOVE"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        5296,
+        1744
+      ],
+      "id": "7151cfaf-48b0-474e-b665-0fac87047fff",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG0mcdO3obbCt0lA",
+          "name": "AISLA-GEMINI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1872,
+        1440
+      ],
+      "id": "903cc8af-67ce-47c0-b89e-7dd11c51c745",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG0mcdO3obbCt0lA",
+          "name": "AISLA-GEMINI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        4640,
+        1728
+      ],
+      "id": "3fdedde9-16f9-4ca0-b28f-147a392dace2",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG0mcdO3obbCt0lA",
+          "name": "AISLA-GEMINI"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        5840,
+        2448
+      ],
+      "id": "06333ab2-f136-4480-b592-3be1c8d9fd81",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG0mcdO3obbCt0lA",
+          "name": "AISLA-GEMINI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        8576,
+        1520
+      ],
+      "id": "7a694bd2-feb4-4d1f-8877-70168602ccb6",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG0mcdO3obbCt0lA",
+          "name": "AISLA-GEMINI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        6096,
+        2112
+      ],
+      "id": "cc3b0413-2e56-43db-86e8-f30008a33333",
+      "name": "Google Gemini Chat Model4",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG0mcdO3obbCt0lA",
+          "name": "AISLA-GEMINI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bf01b7e1-2bad-42ef-8eb5-683b8a939cb5",
+              "leftValue": "={{ $json[\"new-chat\"] }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1152,
+        1200
+      ],
+      "id": "6915dee6-acf4-4415-9233-643aa5e56210",
+      "name": "If5"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"attachment\": {\n      \"type\": \"template\",\n      \"payload\": {\n        \"template_type\": \"button\",\n        \"text\": \"Welcome to Isla Rivière, {{ $('Edit Fields').item.json.FirstName.replaceAll(\"\\n\",\"\") }}! \\n\\nYour ✨Glamping Destination✨ between two rivers in Famy, Laguna. The perfect spot to unwind, recharge, and escape the noise.\\n\\nPlease choose an option below to get started:\",\n        \"buttons\": [\n          {\n            \"type\": \"web_url\",\n            \"title\": \"📝 Book Now\",\n            \"url\": \"islariviere.com/fbislabook?booking-code={{ $('Edit Fields').item.json.SenderID }}\",\n            \"webview_height_ratio\": \"tall\"\n          },\n          {\n            \"type\": \"postback\",\n            \"title\": \"🏷️ Rates\",\n            \"payload\": \"MAIN_RATES\"\n          },\n          {\n            \"type\": \"postback\",\n            \"title\": \"🏕️ Accommodations\",\n            \"payload\": \"MAIN_ACCOM\"\n          }\n        ]\n      }\n    }\n  }\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        1024
+      ],
+      "id": "51197ba7-2490-4363-84ec-4330289af1ee",
+      "name": "POSTBACK WELCOME",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"attachment\": {\n      \"type\": \"image\",\n      \"payload\": {\n        \"url\": \"https://islariviere.com/images/logo/hero-bg2.png\",\n        \"is_reusable\": true\n      }\n    }\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1408,
+        1024
+      ],
+      "id": "b0366a80-f006-4f5f-8d1c-938c1814af79",
+      "name": "POSTBACK PICTURE",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"attachment\": {\n      \"type\": \"template\",\n      \"payload\": {\n        \"template_type\": \"generic\",\n        \"elements\": [\n          {\n            \"buttons\": [\n              {\n                \"type\": \"web_url\",\n                \"title\": \"🗓️ Available Dates\",\n                \"url\": \"https://bit.ly/IslaCalendar\",\n                \"webview_height_ratio\": \"tall\"\n              },\n              {\n                \"type\": \"postback\",\n                \"title\": \"🗺️ Location\",\n                \"payload\": \"MAIN_LOC\"\n              },\n              {\n                \"type\": \"postback\",\n                \"title\": \"🖼️ Pictures\",\n                \"payload\": \"MAIN_PIC\"\n              }\n            ]\n          }\n        ]\n      }\n    }\n  }\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1792,
+        1024
+      ],
+      "id": "bf82bc47-c508-40c3-ab5c-6850872e9037",
+      "name": "POSTBACK WELCOME2",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        9024,
+        1280
+      ],
+      "id": "e8d7eb91-0441-4e31-9ce4-ff3504de2ba9",
+      "name": "No Operation, do nothing5"
+    }
+  ],
+  "pinData": {
+    "lead response": [
+      {
+        "json": {
+          "SenderID": "3231350426904154",
+          "Message": "Rates",
+          "Name": "Troy Andrei Paytan",
+          "FirstName": "Troy"
+        }
+      }
+    ],
+    "lead response1": [
+      {
+        "json": {
+          "SenderID": "3231350426904154",
+          "Message": "Rates",
+          "Name": "Troy Andrei Paytan",
+          "FirstName": "Troy",
+          "Sender_Action?": true
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Messenger Webhook": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Facebook Graph API1": {
+      "main": [
+        [
+          {
+            "node": "If7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "If10",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search_blocked_id": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_pic": {
+      "ai_tool": [
+        [
+          {
+            "node": "AISLA FAQs",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API3": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AISLA FAQs",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "GLAMPTEAM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "CALL AISLA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "PHOTO_VERIFY",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "search_blocked_id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check logs": {
+      "main": [
+        [
+          {
+            "node": "If5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AISLA FAQs",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AISLA FAQs": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "GUEST LOG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier1": {
+      "main": [
+        [
+          {
+            "node": "If11",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "If6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If6": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API11": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If8": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API11",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API14": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If10": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API14",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API15": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If11": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API15",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API16": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If12": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API16",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "check logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "R.U.Me?": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "main_knowledge",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postback?": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields6": {
+      "main": [
+        [
+          {
+            "node": "postback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Edit Fields7": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "If12",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If15",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text Classifier1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API19": {
+      "main": [
+        [
+          {
+            "node": "booking form link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If15": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API19",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "booking form link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AISLA FAQs",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-fixing Output Parser": {
+      "ai_outputParser": [
+        []
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AISLA FAQs",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields8": {
+      "main": [
+        [
+          {
+            "node": "PIC REQUEST?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "main_knowledge": {
+      "ai_tool": [
+        [
+          {
+            "node": "AISLA FAQs",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "booking form link": {
+      "main": [
+        [
+          {
+            "node": "label1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If7": {
+      "main": [
+        [
+          {
+            "node": "message_payload?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "lead response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "lead response": {
+      "main": [
+        [
+          {
+            "node": "check logs1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check logs1": {
+      "main": [
+        [
+          {
+            "node": "lead response1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "lead response1": {
+      "main": [
+        [
+          {
+            "node": "AD RESPO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack": {
+      "main": [
+        [
+          {
+            "node": "If9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If9": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields9": {
+      "main": [
+        [
+          {
+            "node": "If13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code3": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API12": {
+      "main": [
+        [
+          {
+            "node": "Code3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If13": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API12",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "If8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PIC REQUEST?": {
+      "main": [
+        [
+          {
+            "node": "If14",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AISLA FAQs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If14": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API17",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "pic links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API17": {
+      "main": [
+        [
+          {
+            "node": "pic links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "search_blocked_id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "message_payload?": {
+      "main": [
+        [
+          {
+            "node": "R.U.Me?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Postback?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model4": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pricing": {
+      "ai_tool": [
+        [
+          {
+            "node": "AISLA FAQs",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AISLA FAQs",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "PIC REQUEST?",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If5": {
+      "main": [
+        [
+          {
+            "node": "POSTBACK PICTURE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POSTBACK PICTURE": {
+      "main": [
+        [
+          {
+            "node": "POSTBACK WELCOME",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POSTBACK WELCOME": {
+      "main": [
+        [
+          {
+            "node": "POSTBACK WELCOME2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timezone": "Asia/Manila",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "o5amJA9KFwg19ve1"
+  },
+  "versionId": "29963bfc-7738-4184-9adb-45442ef1efd6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b8d3b4484574cb8eb4242e83916696f9217099625af58bec9c5859663be3af9"
+  },
+  "id": "38xINJKfpWOVVed7",
+  "tags": []
+}

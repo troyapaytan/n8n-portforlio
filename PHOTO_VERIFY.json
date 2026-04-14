@@ -1,0 +1,2259 @@
+{
+  "name": "PHOTO_VERIFY",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1616,
+        -80
+      ],
+      "id": "8f200720-1eec-4253-a2d4-96f3c2a15b0b",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "text": "output in bulletted form. The output should be formatted as. \"IMAGE_CONTEXT\": (content)",
+        "inputType": "base64",
+        "binaryPropertyName": "downloaded.jpg",
+        "options": {
+          "detail": "auto"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -160,
+        224
+      ],
+      "id": "a803e458-fccd-4ffb-bce8-2316be2bfd93",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "theislariviere@gmail.com",
+        "subject": "=PAYMENT VERIFICATION REQUEST - {{ $('Information Extractor').item.json.output['Total Amount Sent'] }} - {{ $('SEARCH BOOKINGS').item.json.FBName }} - {{ $('SEARCH BOOKINGS').item.json['Booking Type'] }} - in({{ $('SEARCH BOOKINGS').item.json['Check-in'] }})-out({{ $('SEARCH BOOKINGS').item.json['Check-out'] }})",
+        "message": "=\n<html>\n<head>\n</head>\n<body>\n  <h4>Hey Booking Ina! AISLA here! Please verify this proof of payment sent. Thanks!</h4>\n  <br><br><br><br>\n  <img src=\"data:image/jpeg;base64,{{ $json.nice }}\" alt=\"Image\" width=\"200\"/>\n\n\n</body>\n</html>\n\n\n",
+        "responseType": "customForm",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Amount Paid:",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Full or DP or Add-on?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Full Payment"
+                  },
+                  {
+                    "option": "Downpayment"
+                  },
+                  {
+                    "option": "Add-on/s"
+                  },
+                  {}
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Payment Method",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "GCash"
+                  },
+                  {
+                    "option": "BDO"
+                  },
+                  {
+                    "option": "East West"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "messageButtonLabel": "Verify",
+          "responseFormButtonLabel": "Verify",
+          "responseFormCustomCss": "#n8n-form-root > form::before {\n  content: \"\";\n  display: block;\n  height: 1000px; /* Try 300px first, then 400px, etc. */\n}\n:root {\n    --font-family: 'Helvetica', sans-serif;\n    --font-weight-normal: 400;\n    --font-weight-bold: 700;\n    --font-size-body: 20px;\n    --font-size-label: 14px;\n    --font-size-test-notice: 12px;\n    --font-size-input: 14px;\n    --font-size-header: 0px;\n    --font-size-paragraph: 14px;\n    --font-size-link: 12px;\n    --font-size-error: 12px;\n    --font-size-html-h1: 80px;\n    --font-size-html-h2: 30px;\n    --font-size-html-h3: 16px;\n    --font-size-html-h4: 14px;\n    --font-size-html-h5: 12px;\n    --font-size-html-h6: 10px;\n    --font-size-subheader: 14px;\n\n    /* Colors */\n    --color-background: #FFF4D7;\n    --color-test-notice-text: #46841e;\n    --color-test-notice-bg: #fefaf6;\n    --color-test-notice-border: #f6dcb7;\n    --color-card-bg: #FFF4D7;\n    --color-card-border: #3A9941;\n    --color-card-shadow: rgba(99, 77, 255, 0.06);\n    --color-link: #7e8186;\n    --color-header: #46841e;\n    --color-label: #46841e;\n    --color-input-border: #3A9941;\n    --color-input-text: #71747A;\n    --color-focus-border: #FD7800;\n    --color-submit-btn-bg: #F97803;\n    --color-submit-btn-text: #ffffff;\n    --color-error: #ea1f30;\n    --color-required: #ff6d5a;\n    --color-clear-button-bg: #7e8186;\n    --color-html-text: #46841e;\n    --color-html-link: #ff6d5a;\n    --color-header-subtext: #46841e;\n\n    /* Border Radii */\n    --border-radius-card: 8px;\n    --border-radius-input: 6px;\n    --border-radius-clear-btn: 50%;\n    --card-border-radius: 8px;\n\n    /* Spacing */\n    --padding-container-top: 24px;\n    --padding-card: 24px;\n    --padding-test-notice-vertical: 12px;\n    --padding-test-notice-horizontal: 24px;\n    --margin-bottom-card: 16px;\n    --padding-form-input: 12px;\n    --card-padding: 24px;\n    --card-margin-bottom: 16px;\n\n    /* Dimensions */\n    --container-width: 500px;\n    --submit-btn-height: 48px;\n    --checkbox-size: 18px;\n\n    /* Others */\n    --box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n    --opacity-placeholder: 0.5;\n}",
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2000,
+        -256
+      ],
+      "id": "65a0e5bc-98f2-4ef1-9a6d-6cd180069116",
+      "name": "Gmail",
+      "webhookId": "867f4367-b87c-4cde-bace-d4e215c58d8a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ljrH7hFoEdHvpBKr",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $('Analyze image').item.json.content.parts[0].text }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Transaction",
+              "description": "Contains Amount paid, reference number, timestamp, method"
+            },
+            {
+              "category": "ID",
+              "description": "=Description:\nThis classifier detects and extracts key information related to identification documents, which may include:\n\nDocument Type (e.g., Driver's License, Passport, Voter's ID)\n\nID Number (e.g., Passport Number, License Number, Social Security Number)\n\nFull Name (e.g., \"JOHN DOE\")\n\nDate of Birth (if available, extracted from the document)\n\nExpiration Date (for documents with expiry, e.g., driver's license or passport)\n\nIssuing Authority (e.g., \"Issued by LTO\", \"Department of Foreign Affairs\")\n\nSample Input Example:\nDocument Type: Driver's License\n\nFull Name: JOHN DOE\n\nID Number: 123-45-6789\n\nDate of Birth: Jan 15, 1990\n\nExpiration Date: Jan 15, 2030\n\nIssuing Authority: LTO\n\nKey Indicators:\nDocument Type: Terms like \"Driver's License\", \"Passport\", \"Voter ID\", or any legal ID reference.\n\nID Number: Look for strings of numbers that appear in patterns typically associated with IDs (e.g., passport or license numbers).\n\nFull Name: Usually formatted as \"First Name Last Name\" or \"Last Name, First Name.\"\n\nDate of Birth: Phrases like \"Date of Birth\", \"DOB\", or the date formatted as MM/DD/YYYY, DD/MM/YYYY, etc.\n\nExpiration Date: \"Expiry\", \"Valid Until\", or specific date formats for documents that have an expiration.\n\nIssuing Authority: Phrases like \"Issued by\", \"Authority\", \"Government\", or \"Department.\"\n\nSample Classification Keywords/Phrases:\n\"Driver's License\", \"Passport\", \"Voter ID\", \"ID\"\n\n\"ID Number\", \"License Number\", \"Passport Number\"\n\n\"Date of Birth\", \"DOB\", \"Date of Issue\", \"Expiration Date\"\n\n\"Issued by\", \"Issued at\", \"Authority\"\n\nName patterns: \"John Doe\", \"Jane Smith\", etc.\n\nConfidence Considerations:\nHigh confidence (1.0) if all the key fields are extracted, including full name, ID number, and document type.\n\nMedium confidence (0.7-0.9) if the document only contains partial information (e.g., only the ID number and name, but no issuing authority or expiry date).\n\nLow confidence (0.4-0.6) if the document is not clear, contains too many irrelevant details, or lacks essential ID elements.\n\n"
+            }
+          ]
+        },
+        "options": {
+          "fallback": "other"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [
+        64,
+        -128
+      ],
+      "id": "74493835-7b06-43d1-b43e-4d6cb89acd11",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -368,
+        272
+      ],
+      "id": "8e2871bd-9adf-46c9-995b-d70db5d653e8",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "031304b8-d5e7-467c-b6bc-1fc6f2179ded",
+              "name": "FirstName",
+              "value": "={{ $('When Executed by Another Workflow').item.json.FirstName.replaceAll('\\n', '')}}",
+              "type": "string"
+            },
+            {
+              "id": "a0688fa6-5666-4737-991a-542cac93ee7b",
+              "name": "SenderID",
+              "value": "={{ $('When Executed by Another Workflow').item.json.SenderID }}",
+              "type": "string"
+            },
+            {
+              "id": "8668b102-1d96-46bb-b83f-b301fa553ba5",
+              "name": "data['Amount paid']",
+              "value": "={{ $('Gmail').item.json.data[\"Amount Paid:\"] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2336,
+        -256
+      ],
+      "id": "15894939-df7e-47b3-99f0-56ef61ad4f6e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "text": "={{ $('Analyze image').item.json.content.parts[0].text }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "Phone Number",
+              "description": "Phone number of the sender"
+            },
+            {
+              "name": "Transaction Method",
+              "description": "transation method"
+            },
+            {
+              "name": "Total Amount Sent",
+              "description": "Total Amount Sent"
+            },
+            {
+              "name": "ref",
+              "description": "Reference Number"
+            },
+            {
+              "name": "DateTime",
+              "description": "date and time of transaction"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1,
+      "position": [
+        832,
+        -256
+      ],
+      "id": "f56adbf9-972a-4a11-bdf8-7d8e6a68fa87",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        -112
+      ],
+      "id": "365b67a7-d1bf-4fcb-80a6-8686bb6468f6",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Gmail').item.json.data['Full or DP or Add-on?'] }}",
+                    "rightValue": "Downpayment",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "b23ad76e-b0d6-4e4b-83b4-966e5af0b179"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b40c9e3c-7261-4ccc-b86e-f090986f34d1",
+                    "leftValue": "={{ $('Gmail').item.json.data['Full or DP or Add-on?'] }}",
+                    "rightValue": "Full Payment",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "73441a58-3204-483b-9f30-da8f15fb44b0",
+                    "leftValue": "={{ $('Gmail').item.json.data['Full or DP or Add-on?'] }}",
+                    "rightValue": "Add-on/s",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2528,
+        -304
+      ],
+      "id": "4b2a7ee5-8a81-4c87-be2e-a53281a5528d",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"Hi {{ $json.FirstName }}! \\u000A\\u000AYour payment has been successfully verified! \n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        3296,
+        -64
+      ],
+      "id": "43a04c72-5fc2-459e-9866-c49bdcca93de",
+      "name": "Facebook Graph API6",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "n8n_chat_histories",
+          "mode": "list",
+          "cachedResultName": "n8n_chat_histories"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message": "={\"type\": \"ai\", \"content\": \"Hi {{ $('Edit Fields').item.json.FirstName }}! \\u000A\\u000AYour payment has been verified and your spot at Isla Riviere is officially locked in 🌴💃 A confirmation email is already on its way to your inbox. \\u000A\\u000AWe can’t wait to welcome you to your glamping destination!\", \"tool_calls\": [], \"additional_kwargs\": {}, \"response_metadata\": {}, \"invalid_tool_calls\": []}",
+            "session_id": "={{ $('Edit Fields').first().json.SenderID }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "session_id",
+              "displayName": "session_id",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "object",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3488,
+        -480
+      ],
+      "id": "5ab910ff-05ea-4527-8cf2-af99cd03444a",
+      "name": "Postgres",
+      "credentials": {
+        "postgres": {
+          "id": "Zt6hQNbPpTZeVWGV",
+          "name": "AISLA_postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"Hi {{ $('Edit Fields').item.json.FirstName }}!\\u000A\\u000AYour payment has been verified and your spot at Isla Riviere is officially locked in. 🌴💃\\u000A\\u000AWe can\\u0027t wait to welcome you to your glamping destination!\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        3296,
+        -480
+      ],
+      "id": "1a0843dd-94e6-4489-b7ab-d9c362e4ef66",
+      "name": "Facebook Graph API4",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "n8n_chat_histories",
+          "mode": "list",
+          "cachedResultName": "n8n_chat_histories"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message": "={\"type\": \"ai\", \"content\": \"Hi {{ $('Edit Fields').item.json.FirstName }}! \\u000A\\u000AYour payment has been verified and your spot at Isla Riviere is officially locked in 🌴💃 A confirmation email is already on its way to your inbox. \\u000A\\u000AWe can’t wait to welcome you to your glamping destination!\", \"tool_calls\": [], \"additional_kwargs\": {}, \"response_metadata\": {}, \"invalid_tool_calls\": []}",
+            "session_id": "={{ $('Edit Fields').first().json.SenderID }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "session_id",
+              "displayName": "session_id",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "object",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3488,
+        -256
+      ],
+      "id": "19d800f5-d3a5-4d54-a50d-d1426e5b815a",
+      "name": "Postgres1",
+      "credentials": {
+        "postgres": {
+          "id": "Zt6hQNbPpTZeVWGV",
+          "name": "AISLA_postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('Edit Fields').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"Hi {{ $('Edit Fields').item.json.FirstName }}!\\u000A\\u000AYour full payment has been verified! ✨Your balance is now ₱0.00, and a confirmation email is already on its way to your inbox.\\u000A\\u000AWe can\\u0027t wait to welcome you to your glamping destination!\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        3296,
+        -256
+      ],
+      "id": "7cdc5a43-1080-46af-b677-9f5894ad3065",
+      "name": "Facebook Graph API5",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $('Analyze image').item.json.content.parts[0].text }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "First name",
+              "description": "First name"
+            },
+            {
+              "name": "Middle Name",
+              "description": "Middle Name"
+            },
+            {
+              "name": "Surname",
+              "description": "Surname"
+            },
+            {
+              "name": "Last Name",
+              "description": "Last Name"
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "Format proper capitalization for names"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1,
+      "position": [
+        832,
+        192
+      ],
+      "id": "aa15dc70-a06a-4b3a-b1cf-6fd23ddc69e1",
+      "name": "Information Extractor1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "73b0ed71-51f3-4e8f-a80c-cefba078ccc2",
+              "leftValue": "={{ $('SEARCH BOOKINGS').item.json[\"Full Name\"] }}",
+              "rightValue": "{{ $('Information Extractor1').item.json.output[\"Middle Name\"] }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "3d4195ac-de16-404b-80b7-d8332c964dc3",
+              "leftValue": "={{ $('SEARCH BOOKINGS').item.json[\"Full Name\"] }}",
+              "rightValue": "={{ $('Information Extractor1').item.json.output.Surname }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "5039f305-9725-4df7-82e7-af31620ddca6",
+              "leftValue": "={{ $('SEARCH BOOKINGS').item.json[\"Full Name\"] }}",
+              "rightValue": "={{ $('Information Extractor1').item.json.output[\"Last Name\"] }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1968,
+        192
+      ],
+      "id": "a5d56526-f733-491d-a1d7-b4542983cf1c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('When Executed by Another Workflow').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"Great news! Your ID has been successfully verified.\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        3936,
+        192
+      ],
+      "id": "f2aac71a-b7f7-4d83-b87c-dcd0e1e66bf5",
+      "name": "Facebook Graph API1",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "theislariviere@gmail.com",
+        "subject": "=ID VERIFICATION REQUEST - {{ $('SEARCH BOOKINGS').item.json[\"Full Name\"] }} - {{ $('SEARCH BOOKINGS').item.json[\"Booking Type\"] }} - in({{ $('SEARCH BOOKINGS').item.json[\"Check-in\"] }}) - out({{ $('SEARCH BOOKINGS').item.json[\"Check-out\"] }})",
+        "message": "=\n<html>\n<head>\n</head>\n<body>\n  <h4>Hey Booking Ina! AISLA here! Please verify this id sent. Thanks! </h4>\n  <img src=\"data:image/jpeg;base64,{{ $json.nice }}\" alt=\"Image\" width=\"300\"/>\n</body>\n</html>\n\n\n",
+        "approvalOptions": {
+          "values": {
+            "approveLabel": "Verify"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3200,
+        304
+      ],
+      "id": "50f8d6a7-eaaf-49da-9c93-6caa448f0922",
+      "name": "Gmail1",
+      "webhookId": "78e080c9-e28d-46f0-a636-d9991d53f8d9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ljrH7hFoEdHvpBKr",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9f4a5727-3754-4933-a979-bb791d8c13f6",
+              "name": "ID verified?",
+              "value": "={{ $json['ID verified?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "7106d930-c28a-47a1-bfeb-b56fa18f6ff0",
+              "name": "list_sent",
+              "value": "={{ $json.list_sent }}",
+              "type": "string"
+            },
+            {
+              "id": "85c7fa04-3789-49c6-bfd5-5b3f2b28def7",
+              "name": "Balance",
+              "value": "={{ $json.Balance }}",
+              "type": "number"
+            },
+            {
+              "id": "dca3f2e5-08a8-4c0b-87a2-a9ad9896f8c4",
+              "name": "Paid?",
+              "value": "={{ $json['Paid?'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4800,
+        -256
+      ],
+      "id": "e97d9a5f-ee58-4618-8713-f63f6eb144ed",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Payment status: {{ $json['Paid?'] }}\n\nBalance: {{ $json.Balance }}\n\nID Verified: {{ $json['ID verified?'] }}\n\nGuest list sent: {{ $json.list_sent }}",
+        "options": {
+          "systemMessage": "=Analyze the following booking status details:\n\nPayment status: (Unpaid/DP/Full)\n\nBalance: (Unpaid Amount)\n\nID Verified: (Yes/No)\n\nGuest list sent: (Yes/No)\n\nCheck if the booking meets the following criteria for eligibility to receive the ✨ISLA PASS✨ booking confirmation email:\n\nPayment status: Fully paid (Downpayment (DP) is not qualified)\n\nBalance: Zero\n\nID Verified: Yes\n\nGuest list sent: Yes\n\nIf all criteria are met, output a confirmation message saying the user is eligible for the booking confirmation email. If not, output a casual message outlining the missing or incomplete requirements in the following checklist format:\n\nResponse Example (if incomplete):\n\nYou’re almost there, but here’s what you still need to sort out before we can send you the ✨ISLA PASS✨ email:\n\n⚠ Balance: Php xxxx [Required for confirmation]\n\n✅ ID Verified\n\n✅ Guest List Sent\n\nOnce everything's good to go, we’ll send you the ✨ISLA PASS✨ email! Let us know if you need help with anything.\"\n\nResponse Example (if eligible):\n\nGreat news! You're all set to receive your ✨ISLA PASS✨ email. We’ll send it your way shortly!\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        5040,
+        -256
+      ],
+      "id": "2bfb583e-191f-47a4-9c8a-50b857350a3d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        4992,
+        -48
+      ],
+      "id": "9a2f4ad4-d550-4ca5-acb6-776ade217c83",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('When Executed by Another Workflow').item.json.SenderID }}",
+        "contextWindowLength": 200
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        5152,
+        -48
+      ],
+      "id": "5ca7cd43-6b34-4a81-b0cd-3e0b9cee2c6b",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "Zt6hQNbPpTZeVWGV",
+          "name": "AISLA_postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      message: $input.first().json.output\n        .replace(/\\n/g, \"\\\\u000A\")\n        .replace(/\"/g, \"\\\\u0022\")    // Convert double quotes\n        .replace(/'/g, \"\\\\u0027\")    // Convert single quotes\n        .replace(/\\*\\*/g, \" \")       // Remove double asterisks\n        .replace(/\\#/g, \"\")         // Replace Exclamation Point\n        .replace(/!/, \".\") \n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5376,
+        -256
+      ],
+      "id": "a9b868de-1d23-4dc5-a020-91cad28dfa68",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('When Executed by Another Workflow').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"{{ $('Code2').item.json.message }}\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        7072,
+        -240
+      ],
+      "id": "19ca6920-ccc7-402e-b5a5-3b0fc4d147d4",
+      "name": "Facebook Graph API7",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "eb71347f-0c5b-4883-9a0a-e9915970e9e3",
+              "leftValue": "={{ $('Edit Fields1').item.json['ID verified?'] }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "250844e3-5886-4888-a447-9162e6fc46d3",
+              "leftValue": "={{ $('Edit Fields1').item.json.list_sent }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "7ad439fd-f867-4bf7-9c10-2dca0edf7448",
+              "leftValue": "={{ $('Edit Fields1').item.json.Balance }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5776,
+        -256
+      ],
+      "id": "b34ceedf-1238-46bd-ac6d-afea48643dfd",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('When Executed by Another Workflow').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"Your ID has been received and is now being processed. We'll update you shortly!\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1552,
+        192
+      ],
+      "id": "8fa1a77f-cbb8-499b-8a9d-10887d61b678",
+      "name": "Facebook Graph API2",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('When Executed by Another Workflow').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"attachment\": {\n      \"type\": \"image\",\n      \"payload\": {\n        \"url\": \"https://i.imgur.com/LANVRBn.png\",\n        \"is_reusable\": true\n      }\n    }\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        6672,
+        -416
+      ],
+      "id": "3ff29851-75e0-4aeb-a908-34337152452c",
+      "name": "Facebook Graph API8",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $('When Executed by Another Workflow').item.json.ImageURL }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2720,
+        304
+      ],
+      "id": "c608784a-4300-4c81-8a9f-83645df8e88a",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "destinationKey": "nice",
+        "options": {
+          "encoding": "base64"
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        2976,
+        304
+      ],
+      "id": "178e48c8-ed7e-460e-8f31-1b8ece34ca9e",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "destinationKey": "nice",
+        "options": {
+          "encoding": "base64"
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1856,
+        -256
+      ],
+      "id": "1a5a2558-2106-4b28-a871-9af214efe92f",
+      "name": "Extract from File1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1d7a0bba-b1ff-4adb-a94e-7221ed119670",
+              "leftValue": "={{ $json.FB_sender_id }}",
+              "rightValue": "={{ $('When Executed by Another Workflow').item.json.SenderID }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -128,
+        368
+      ],
+      "id": "b54e3b44-784d-42b6-a648-2fc23ef4953c",
+      "name": "Filter2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        656,
+        336
+      ],
+      "id": "113669c0-53ab-45d8-9b90-7c813b81c692",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "mPj8wRoKMpOC9X7W",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9997329d-bcd5-417e-823c-7ecfa79f7a3d",
+              "leftValue": "={{ $json.SenderID }}",
+              "rightValue": "568331706364606",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1408,
+        -80
+      ],
+      "id": "dc23bf76-2e72-4ae5-be65-9e343085d952",
+      "name": "If2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        224
+      ],
+      "id": "b3ffc4cd-7d47-4faa-bf8d-10d93ed04025",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cbe4e331-b944-4c9e-ba4c-98d5e51f224c",
+              "name": "SenderID",
+              "value": "={{ $('When Executed by Another Workflow').item.json.SenderID }}",
+              "type": "string"
+            },
+            {
+              "id": "f2c49c52-f4bd-4299-bdea-7555e12ed5a9",
+              "name": "fields.FBName",
+              "value": "={{ $('SEARCH BOOKINGS').first().json.FBName }}",
+              "type": "string"
+            },
+            {
+              "id": "cdc9c79c-bc5e-4bf2-8b50-355c7daddd1b",
+              "name": "FirstName",
+              "value": "={{ $('When Executed by Another Workflow').item.json.FirstName }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6176,
+        -416
+      ],
+      "id": "89b2261f-4bd9-46bf-9d09-a538c4626aac",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "20SwptYw5ofrlORX",
+          "mode": "list",
+          "cachedResultName": "SEND ISLA PASS"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        6416,
+        -416
+      ],
+      "id": "39b63d76-b3ab-4d06-a547-ae945f17d11e",
+      "name": "Execute Workflow"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('When Executed by Another Workflow').item.json.SenderID }}\"\n  },\n  \"message\": {\n    \"text\": \"Your proof of payment has been received and is now being verified. We'll update you shortly!\"\n  }\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1552,
+        -256
+      ],
+      "id": "736bb1f2-6d1f-4481-83ad-3811d8df0269",
+      "name": "Facebook Graph API3",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('When Executed by Another Workflow').item.json.SenderID }}\"\n  },\n  \"sender_action\": \"typing_off\"\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        -368
+      ],
+      "id": "e2ca4b18-7099-4022-9238-7cc223950448",
+      "name": "Facebook Graph API10",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "=me/messages",
+        "edge": "=",
+        "options": {
+          "queryParametersJson": "={\n  \"recipient\": {\n    \"id\": \"{{ $('When Executed by Another Workflow').item.json.SenderID }}\"\n  },\n  \"sender_action\": \"typing_off\"\n}"
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        80
+      ],
+      "id": "e3ccac72-d03b-4aff-befe-4721b10980f0",
+      "name": "Facebook Graph API11",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "ebljFItqRgetQm6N",
+          "name": "ISLA RIVIERE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('SEARCH BOOKINGS').item.json.Email }}",
+        "subject": "=RECEIPT - {{ $('SEARCH BOOKINGS').item.json['Full Name'] }} - ISLA RIVIÈRE",
+        "message": "=<!DOCTYPE HTML PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional //EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n\n<head>\n  <!--[if gte mso 9]>\n<xml>\n  <o:OfficeDocumentSettings>\n    <o:AllowPNG/>\n    <o:PixelsPerInch>96</o:PixelsPerInch>\n  </o:OfficeDocumentSettings>\n</xml>\n<![endif]-->\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"x-apple-disable-message-reformatting\">\n  <!--[if !mso]><!-->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><!--<![endif]-->\n  <title></title>\n\n  <style type=\"text/css\">\n    @media only screen and (min-width: 620px) {\n      .u-row {\n        width: 600px !important;\n      }\n\n      .u-row .u-col {\n        vertical-align: top;\n      }\n\n\n      .u-row .u-col-100 {\n        width: 600px !important;\n      }\n\n    }\n\n    @media only screen and (max-width: 620px) {\n      .u-row-container {\n        max-width: 100% !important;\n        padding-left: 0px !important;\n        padding-right: 0px !important;\n      }\n\n      .u-row {\n        width: 100% !important;\n      }\n\n      .u-row .u-col {\n        display: block !important;\n        width: 100% !important;\n        min-width: 320px !important;\n        max-width: 100% !important;\n      }\n\n      .u-row .u-col>div {\n        margin: 0 auto;\n      }\n\n\n      .u-row .u-col img {\n        max-width: 100% !important;\n      }\n\n    }\n\n    body {\n      margin: 0;\n      padding: 0\n    }\n\n    table,\n    td,\n    tr {\n      border-collapse: collapse;\n      vertical-align: top\n    }\n\n    .ie-container table,\n    .mso-container table {\n      table-layout: fixed\n    }\n\n    * {\n      line-height: inherit\n    }\n\n    a[x-apple-data-detectors=true] {\n      color: inherit !important;\n      text-decoration: none !important\n    }\n\n\n    table,\n    td {\n      color: #504726;\n    }\n\n    @media (max-width: 480px) {\n      #u_column_64 .v-col-background-color {\n        background-color: #fff4d7 !important;\n      }\n\n      #u_content_image_12 .v-src-width {\n        width: auto !important;\n      }\n\n      #u_content_image_12 .v-src-max-width {\n        max-width: 100% !important;\n      }\n\n      #u_content_image_12 .v-text-align {\n        text-align: center !important;\n      }\n\n      #u_column_65 .v-col-background-color {\n        background-color: #fafafa !important;\n      }\n\n      #u_column_65 .v-col-padding {\n        padding: 20px 5px 0px !important;\n      }\n\n      #u_content_heading_15 .v-font-size {\n        font-size: 18px !important;\n      }\n\n      #u_content_text_39 .v-font-size {\n        font-size: 12px !important;\n      }\n\n      #u_content_text_40 .v-font-size {\n        font-size: 12px !important;\n      }\n\n      #u_content_text_44 .v-font-size {\n        font-size: 12px !important;\n      }\n\n      #u_column_72 .v-col-background-color {\n        background-color: #ffffff !important;\n      }\n\n      #u_content_text_45 .v-font-size {\n        font-size: 9px !important;\n      }\n\n      #u_content_text_45 .v-color {\n        color: #000000 !important;\n      }\n\n      #u_content_image_15 .v-container-padding-padding {\n        padding: 0px 0px 10px !important;\n      }\n\n      #u_content_image_15 .v-src-width {\n        width: 61% !important;\n      }\n\n      #u_content_image_15 .v-src-max-width {\n        max-width: 61% !important;\n      }\n    }\n  </style>\n\n\n\n</head>\n\n<body class=\"clean-body u_body\" style=\"margin: 0;padding: 0;-webkit-text-size-adjust: 100%;background-color: #bbbbbb;color: #504726\">\n  <!--[if IE]><div class=\"ie-container\"><![endif]-->\n  <!--[if mso]><div class=\"mso-container\"><![endif]-->\n  <table role=\"presentation\" id=\"u_body\" style=\"border-collapse: collapse;table-layout: fixed;border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;min-width: 320px;Margin: 0 auto;background-color: #bbbbbb;width:100%\" cellpadding=\"0\" cellspacing=\"0\">\n    <tbody>\n      <tr style=\"vertical-align: top\">\n        <td style=\"word-break: break-word;border-collapse: collapse !important;vertical-align: top\">\n          <!--[if (mso)|(IE)]><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td align=\"center\" style=\"background-color: #bbbbbb;\"><![endif]-->\n\n\n\n          <div class=\"u-row-container\" style=\"padding: 0px;background-color: transparent\">\n            <div class=\"u-row\" style=\"margin: 0 auto;min-width: 320px;max-width: 600px;overflow-wrap: break-word;word-wrap: break-word;word-break: break-word;background-color: transparent;\">\n              <div style=\"border-collapse: collapse;display: table;width: 100%;height: 100%;background-color: transparent;\">\n                <!--[if (mso)|(IE)]><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"padding: 0px;background-color: transparent;\" align=\"center\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:600px;\"><tr style=\"background-color: transparent;\"><![endif]-->\n\n                <!--[if (mso)|(IE)]><td align=\"center\" width=\"600\" class=\"v-col-padding v-col-background-color\" style=\"background-color: #fff4d7;width: 600px;padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\" valign=\"top\"><![endif]-->\n                <div id=\"u_column_64\" class=\"u-col u-col-100\" style=\"max-width: 320px;min-width: 600px;display: table-cell;vertical-align: top;\">\n                  <div class=\"v-col-background-color\" style=\"background-color: #fff4d7;height: 100%;width: 100% !important;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\">\n                    <!--[if (!mso)&(!IE)]><!-->\n                    <div class=\"v-col-padding\" style=\"box-sizing: border-box; height: 100%; padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\"><!--<![endif]-->\n\n                      <table id=\"u_content_image_12\" style=\"font-family:helvetica,sans-serif;\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\">\n                        <tbody>\n                          <tr>\n                            <td class=\"v-container-padding-padding\" style=\"overflow-wrap:break-word;word-break:break-word;padding:20px;font-family:helvetica,sans-serif;\" align=\"left\">\n\n                              <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n                                <tr>\n                                  <td class=\"v-text-align\" style=\"padding-right: 0px;padding-left: 0px;\" align=\"center\">\n\n                                    <img align=\"center\" border=\"0\" src=\"https://i.imgur.com/1kvYpdM.png\" alt=\"\" title=\"\" style=\"outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: inline-block !important;border: none;height: auto;float: none;width: 65%;max-width: 364px;\" width=\"364\" class=\"v-src-width v-src-max-width\" />\n\n                                  </td>\n                                </tr>\n                              </table>\n\n                            </td>\n                          </tr>\n                        </tbody>\n                      </table>\n\n                      <!--[if (!mso)&(!IE)]><!-->\n                    </div><!--<![endif]-->\n                  </div>\n                </div>\n                <!--[if (mso)|(IE)]></td><![endif]-->\n                <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]-->\n              </div>\n            </div>\n          </div>\n\n\n\n\n\n          <div class=\"u-row-container\" style=\"padding: 0px;background-color: transparent\">\n            <div class=\"u-row\" style=\"margin: 0 auto;min-width: 320px;max-width: 600px;overflow-wrap: break-word;word-wrap: break-word;word-break: break-word;background-color: transparent;\">\n              <div style=\"border-collapse: collapse;display: table;width: 100%;height: 100%;background-color: transparent;\">\n                <!--[if (mso)|(IE)]><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"padding: 0px;background-color: transparent;\" align=\"center\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:600px;\"><tr style=\"background-color: transparent;\"><![endif]-->\n\n                <!--[if (mso)|(IE)]><td align=\"center\" width=\"600\" class=\"v-col-padding v-col-background-color\" style=\"background-color: #fafafa;width: 600px;padding: 0px 30px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\" valign=\"top\"><![endif]-->\n                <div id=\"u_column_65\" class=\"u-col u-col-100\" style=\"max-width: 320px;min-width: 600px;display: table-cell;vertical-align: top;\">\n                  <div class=\"v-col-background-color\" style=\"background-color: #fafafa;height: 100%;width: 100% !important;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\">\n                    <!--[if (!mso)&(!IE)]><!-->\n                    <div class=\"v-col-padding\" style=\"box-sizing: border-box; height: 100%; padding: 0px 30px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\"><!--<![endif]-->\n\n                      <table id=\"u_content_heading_15\" style=\"font-family:helvetica,sans-serif;\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\">\n                        <tbody>\n                          <tr>\n                            <td class=\"v-container-padding-padding\" style=\"overflow-wrap:break-word;word-break:break-word;padding:10px;font-family:helvetica,sans-serif;\" align=\"left\">\n\n                              <!--[if mso]><table role=\"presentation\" width=\"100%\"><tr><td><![endif]-->\n                              <h1 class=\"v-color v-text-align v-font-size\" style=\"margin: 0px; line-height: 140%; text-align: center; word-wrap: break-word; font-family: helvetica,sans-serif; font-size: 22px; font-weight: 400;\"><span><strong>&nbsp;ACKNOWLEDGEMENT RECEIPT </strong></span></h1>\n                              <!--[if mso]></td></tr></table><![endif]-->\n\n                            </td>\n                          </tr>\n                        </tbody>\n                      </table>\n\n                      <table id=\"u_content_text_39\" style=\"font-family:helvetica,sans-serif;\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\">\n                        <tbody>\n                          <tr>\n                            <td class=\"v-container-padding-padding\" style=\"overflow-wrap:break-word;word-break:break-word;padding:20px;font-family:helvetica,sans-serif;\" align=\"left\">\n\n                              <div class=\"v-color v-text-align v-font-size\" style=\"font-size: 14px; letter-spacing: 0.6px; line-height: 190%; text-align: left; word-wrap: break-word;\">\n                                <p data-start=\"391\" data-end=\"420\" style=\"line-height: 190%; margin: 0px;\"><strong data-start=\"391\" data-end=\"400\">Date:</strong> {{ $now.toFormat(\"MMMM dd, yyyy\") }}</p>\n                                <p data-start=\"422\" data-end=\"469\" style=\"line-height: 190%; margin: 0px;\">&nbsp;</p>\n                                <p data-start=\"422\" data-end=\"469\" style=\"line-height: 190%; margin: 0px;\">This is to acknowledge receipt of payment from:<strong data-start=\"471\" data-end=\"486\">&nbsp;</strong></p>\n                                <p data-start=\"422\" data-end=\"469\" style=\"line-height: 190%; margin: 0px;\">&nbsp;</p>\n                                <p data-start=\"422\" data-end=\"469\" style=\"line-height: 190%; margin: 0px;\"><strong data-start=\"471\" data-end=\"486\">Name:</strong> {{ $('SEARCH BOOKINGS').item.json['Full Name'] }}<br data-start=\"520\" data-end=\"523\"><strong data-start=\"523\" data-end=\"534\">Amount:</strong> ₱ {{ $json.data[\"Amount Paid:\"] }}.00<br><strong data-end=\"705\" data-start=\"675\">Booking Number: </strong>{{ $('SEARCH BOOKINGS').item.json.FB_sender_id }}<br><strong>Payment Purpose: </strong>{{ $json.data[\"Full or DP or Add-on?\"] }}<br data-start=\"597\" data-end=\"600\"><strong data-start=\"600\" data-end=\"619\">Payment Method:</strong> {{ $json.data[\"Payment Method\"] }}<br data-start=\"672\" data-end=\"675\"><br></p>\n                                <p data-start=\"735\" data-end=\"794\" style=\"line-height: 190%; margin: 0px;\">This amount has been received and recorded by Isla Rivière.</p>\n                                <p data-end=\"420\" data-start=\"391\" style=\"line-height: 190%; margin: 0px;\">&nbsp;</p>\n                                <p data-start=\"802\" data-end=\"933\" style=\"line-height: 190%; margin: 0px;\"><strong data-start=\"802\" data-end=\"818\">Received by:</strong><br data-start=\"856\" data-end=\"859\">Ghirlie Marie P. Reyes<br data-start=\"893\" data-end=\"896\">(General Manager)</p>\n                              </div>\n\n                            </td>\n                          </tr>\n                        </tbody>\n                      </table>\n\n                      <!--[if (!mso)&(!IE)]><!-->\n                    </div><!--<![endif]-->\n                  </div>\n                </div>\n                <!--[if (mso)|(IE)]></td><![endif]-->\n                <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]-->\n              </div>\n            </div>\n          </div>\n\n\n\n\n\n          <div class=\"u-row-container\" style=\"padding: 0px;background-color: transparent\">\n            <div class=\"u-row\" style=\"margin: 0 auto;min-width: 320px;max-width: 600px;overflow-wrap: break-word;word-wrap: break-word;word-break: break-word;background-color: transparent;\">\n              <div style=\"border-collapse: collapse;display: table;width: 100%;height: 100%;background-color: transparent;\">\n                <!--[if (mso)|(IE)]><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"padding: 0px;background-color: transparent;\" align=\"center\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:600px;\"><tr style=\"background-color: transparent;\"><![endif]-->\n\n                <!--[if (mso)|(IE)]><td align=\"center\" width=\"600\" class=\"v-col-padding v-col-background-color\" style=\"background-color: #ffffff;width: 600px;padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\" valign=\"top\"><![endif]-->\n                <div class=\"u-col u-col-100\" style=\"max-width: 320px;min-width: 600px;display: table-cell;vertical-align: top;\">\n                  <div class=\"v-col-background-color\" style=\"background-color: #ffffff;height: 100%;width: 100% !important;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\">\n                    <!--[if (!mso)&(!IE)]><!-->\n                    <div class=\"v-col-padding\" style=\"box-sizing: border-box; height: 100%; padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\"><!--<![endif]-->\n\n                      <table style=\"font-family:helvetica,sans-serif;\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\">\n                        <tbody>\n                          <tr>\n                            <td class=\"v-container-padding-padding\" style=\"overflow-wrap:break-word;word-break:break-word;padding:10px;font-family:helvetica,sans-serif;\" align=\"left\">\n\n                              <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n                                <tr>\n                                  <td class=\"v-text-align\" style=\"padding-right: 0px;padding-left: 0px;\" align=\"center\">\n\n                                    <img align=\"center\" border=\"0\" src=\"https://assets.unlayer.com/projects/238733/1728818200028-686337.png\" alt=\"\" title=\"\" style=\"outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: inline-block !important;border: none;height: auto;float: none;width: 100%;max-width: 580px;\" width=\"580\" class=\"v-src-width v-src-max-width\" />\n\n                                  </td>\n                                </tr>\n                              </table>\n\n                            </td>\n                          </tr>\n                        </tbody>\n                      </table>\n\n                      <table id=\"u_content_text_40\" style=\"font-family:helvetica,sans-serif;\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\">\n                        <tbody>\n                          <tr>\n                            <td class=\"v-container-padding-padding\" style=\"overflow-wrap:break-word;word-break:break-word;padding:10px;font-family:helvetica,sans-serif;\" align=\"left\">\n\n                              <div class=\"v-color v-text-align v-font-size\" style=\"font-size: 14px; line-height: 140%; text-align: center; word-wrap: break-word;\">\n                                <p style=\"line-height: 140%; margin: 0px;\"><strong>Isla Rivière</strong><br>Barangay Mayatba, Famy, Laguna, Philippines<a target=\"_blank\" href=\"mailto:theislariviere@gmail.com\" rel=\"noopener\"></a></p>\n                                <p style=\"line-height: 140%; margin: 0px;\">09662540708</p>\n                              </div>\n\n                            </td>\n                          </tr>\n                        </tbody>\n                      </table>\n\n                      <table style=\"font-family:helvetica,sans-serif;\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\">\n                        <tbody>\n                          <tr>\n                            <td class=\"v-container-padding-padding\" style=\"overflow-wrap:break-word;word-break:break-word;padding:15px;font-family:helvetica,sans-serif;\" align=\"left\">\n\n                              <div align=\"center\" style=\"direction: ltr;\">\n                                <div style=\"display: table; max-width:167px;\">\n                                  <!--[if (mso)|(IE)]><table role=\"presentation\" width=\"167\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"border-collapse:collapse;\" align=\"center\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse; mso-table-lspace: 0pt;mso-table-rspace: 0pt; width:167px;\"><tr><![endif]-->\n\n\n                                  <!--[if (mso)|(IE)]><td width=\"32\" style=\"width:32px; padding-right: 10px;\" valign=\"top\"><![endif]-->\n                                  <table role=\"presentation\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"32\" height=\"32\" style=\"width: 32px !important;height: 32px !important;display: inline-block;border-collapse: collapse;table-layout: fixed;border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;margin-right: 10px\">\n                                    <tbody>\n                                      <tr style=\"vertical-align: top\">\n                                        <td valign=\"middle\" style=\"word-break: break-word;border-collapse: collapse !important;vertical-align: top\">\n                                          <a href=\"https://facebook.com/IslaRiviere\" title=\"Facebook\" target=\"_blank\" style=\"color: rgb(0, 0, 238); text-decoration: underline; line-height: inherit;\"><img src=\"https://cdn.tools.unlayer.com/social/icons/rounded/facebook.png\" alt=\"Facebook\" title=\"Facebook\" width=\"32\" style=\"outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: block !important;border: none;height: auto;float: none;max-width: 32px !important\">\n                                          </a>\n                                        </td>\n                                      </tr>\n                                    </tbody>\n                                  </table>\n                                  <!--[if (mso)|(IE)]></td><![endif]-->\n\n                                  <!--[if (mso)|(IE)]><td width=\"32\" style=\"width:32px; padding-right: 10px;\" valign=\"top\"><![endif]-->\n                                  <table role=\"presentation\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"32\" height=\"32\" style=\"width: 32px !important;height: 32px !important;display: inline-block;border-collapse: collapse;table-layout: fixed;border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;margin-right: 10px\">\n                                    <tbody>\n                                      <tr style=\"vertical-align: top\">\n                                        <td valign=\"middle\" style=\"word-break: break-word;border-collapse: collapse !important;vertical-align: top\">\n                                          <a href=\"https://instagram.com/isla.riviere\" title=\"Instagram\" target=\"_blank\" style=\"color: rgb(0, 0, 238); text-decoration: underline; line-height: inherit;\"><img src=\"https://cdn.tools.unlayer.com/social/icons/rounded/instagram.png\" alt=\"Instagram\" title=\"Instagram\" width=\"32\" style=\"outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: block !important;border: none;height: auto;float: none;max-width: 32px !important\">\n                                          </a>\n                                        </td>\n                                      </tr>\n                                    </tbody>\n                                  </table>\n                                  <!--[if (mso)|(IE)]></td><![endif]-->\n\n                                  <!--[if (mso)|(IE)]><td width=\"32\" style=\"width:32px; padding-right: 10px;\" valign=\"top\"><![endif]-->\n                                  <table role=\"presentation\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"32\" height=\"32\" style=\"width: 32px !important;height: 32px !important;display: inline-block;border-collapse: collapse;table-layout: fixed;border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;margin-right: 10px\">\n                                    <tbody>\n                                      <tr style=\"vertical-align: top\">\n                                        <td valign=\"middle\" style=\"word-break: break-word;border-collapse: collapse !important;vertical-align: top\">\n                                          <a href=\"https://www.tiktok.com/@isla.riviere?_t=ZS-8vkDckYDYV6&_r=1\" title=\"TikTok\" target=\"_blank\">\n                                            <img src=\"https://cdn.tools.unlayer.com/social/icons/rounded/tiktok.png\" alt=\"TikTok\" title=\"TikTok\" width=\"32\" style=\"outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: block !important;border: none;height: auto;float: none;max-width: 32px !important\">\n                                          </a>\n                                        </td>\n                                      </tr>\n                                    </tbody>\n                                  </table>\n                                  <!--[if (mso)|(IE)]></td><![endif]-->\n\n                                  <!--[if (mso)|(IE)]><td width=\"32\" style=\"width:32px; padding-right: 0px;\" valign=\"top\"><![endif]-->\n                                  <table role=\"presentation\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" width=\"32\" height=\"32\" style=\"width: 32px !important;height: 32px !important;display: inline-block;border-collapse: collapse;table-layout: fixed;border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;margin-right: 0px\">\n                                    <tbody>\n                                      <tr style=\"vertical-align: top\">\n                                        <td valign=\"middle\" style=\"word-break: break-word;border-collapse: collapse !important;vertical-align: top\">\n                                          <a href=\"mailto:theislariviere@gmail.com\" title=\"Email\" target=\"_blank\" style=\"color: rgb(0, 0, 238); text-decoration: underline; line-height: inherit;\"><img src=\"https://cdn.tools.unlayer.com/social/icons/rounded/email.png\" alt=\"Email\" title=\"Email\" width=\"32\" style=\"outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: block !important;border: none;height: auto;float: none;max-width: 32px !important\">\n                                          </a>\n                                        </td>\n                                      </tr>\n                                    </tbody>\n                                  </table>\n                                  <!--[if (mso)|(IE)]></td><![endif]-->\n\n\n                                  <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]-->\n                                </div>\n                              </div>\n\n                            </td>\n                          </tr>\n                        </tbody>\n                      </table>\n\n                      <!--[if (!mso)&(!IE)]><!-->\n                    </div><!--<![endif]-->\n                  </div>\n                </div>\n                <!--[if (mso)|(IE)]></td><![endif]-->\n                <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]-->\n              </div>\n            </div>\n          </div>\n\n\n\n\n\n          <div class=\"u-row-container\" style=\"padding: 0px;background-color: transparent\">\n            <div class=\"u-row\" style=\"margin: 0 auto;min-width: 320px;max-width: 600px;overflow-wrap: break-word;word-wrap: break-word;word-break: break-word;background-color: transparent;\">\n              <div style=\"border-collapse: collapse;display: table;width: 100%;height: 100%;background-color: transparent;\">\n                <!--[if (mso)|(IE)]><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"padding: 0px;background-color: transparent;\" align=\"center\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:600px;\"><tr style=\"background-color: transparent;\"><![endif]-->\n\n                <!--[if (mso)|(IE)]><td align=\"center\" width=\"600\" class=\"v-col-padding v-col-background-color\" style=\"background-color: #f97803;width: 600px;padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\" valign=\"top\"><![endif]-->\n                <div class=\"u-col u-col-100\" style=\"max-width: 320px;min-width: 600px;display: table-cell;vertical-align: top;\">\n                  <div class=\"v-col-background-color\" style=\"background-color: #f97803;height: 100%;width: 100% !important;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\">\n                    <!--[if (!mso)&(!IE)]><!-->\n                    <div class=\"v-col-padding\" style=\"box-sizing: border-box; height: 100%; padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\"><!--<![endif]-->\n\n                      <table id=\"u_content_text_44\" style=\"font-family:helvetica,sans-serif;\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\">\n                        <tbody>\n                          <tr>\n                            <td class=\"v-container-padding-padding\" style=\"overflow-wrap:break-word;word-break:break-word;padding:10px;font-family:helvetica,sans-serif;\" align=\"left\">\n\n                              <div class=\"v-color v-text-align v-font-size\" style=\"font-size: 14px; color: #ffffff; line-height: 140%; text-align: center; word-wrap: break-word;\">\n                                <p style=\"line-height: 140%; margin: 0px;\"><strong>© 2025 Isla Rivière. All Rights Reserved.</strong></p>\n                              </div>\n\n                            </td>\n                          </tr>\n                        </tbody>\n                      </table>\n\n                      <!--[if (!mso)&(!IE)]><!-->\n                    </div><!--<![endif]-->\n                  </div>\n                </div>\n                <!--[if (mso)|(IE)]></td><![endif]-->\n                <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]-->\n              </div>\n            </div>\n          </div>\n\n\n\n\n\n          <div class=\"u-row-container\" style=\"padding: 0px;background-color: transparent\">\n            <div class=\"u-row\" style=\"margin: 0 auto;min-width: 320px;max-width: 600px;overflow-wrap: break-word;word-wrap: break-word;word-break: break-word;background-color: transparent;\">\n              <div style=\"border-collapse: collapse;display: table;width: 100%;height: 100%;background-color: transparent;\">\n                <!--[if (mso)|(IE)]><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"padding: 0px;background-color: transparent;\" align=\"center\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:600px;\"><tr style=\"background-color: transparent;\"><![endif]-->\n\n                <!--[if (mso)|(IE)]><td align=\"center\" width=\"600\" class=\"v-col-padding v-col-background-color\" style=\"background-color: #f97803;width: 600px;padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\" valign=\"top\"><![endif]-->\n                <div id=\"u_column_72\" class=\"u-col u-col-100\" style=\"max-width: 320px;min-width: 600px;display: table-cell;vertical-align: top;\">\n                  <div class=\"v-col-background-color\" style=\"background-color: #f97803;height: 100%;width: 100% !important;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\">\n                    <!--[if (!mso)&(!IE)]><!-->\n                    <div class=\"v-col-padding\" style=\"box-sizing: border-box; height: 100%; padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;\"><!--<![endif]-->\n\n                      <table id=\"u_content_text_45\" style=\"font-family:helvetica,sans-serif;\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\">\n                        <tbody>\n                          <tr>\n                            <td class=\"v-container-padding-padding\" style=\"overflow-wrap:break-word;word-break:break-word;padding:10px;font-family:helvetica,sans-serif;\" align=\"left\">\n\n                              <div class=\"v-color v-text-align v-font-size\" style=\"font-size: 14px; color: #ffffff; line-height: 140%; text-align: left; word-wrap: break-word;\">\n                                <p style=\"line-height: 140%; margin: 0px;\"><strong>AISLA powered by:</strong></p>\n                              </div>\n\n                            </td>\n                          </tr>\n                        </tbody>\n                      </table>\n\n                      <table id=\"u_content_image_15\" style=\"font-family:helvetica,sans-serif;\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\">\n                        <tbody>\n                          <tr>\n                            <td class=\"v-container-padding-padding\" style=\"overflow-wrap:break-word;word-break:break-word;padding:0px;font-family:helvetica,sans-serif;\" align=\"left\">\n\n                              <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n                                <tr>\n                                  <td class=\"v-text-align\" style=\"padding-right: 0px;padding-left: 0px;\" align=\"center\">\n\n                                    <img align=\"center\" border=\"0\" src=\"https://assets.unlayer.com/projects/238733/1745219473360-63337.png?w=408px\" alt=\"\" title=\"\" style=\"outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: inline-block !important;border: none;height: auto;float: none;width: 34%;max-width: 204px;\" width=\"204\" class=\"v-src-width v-src-max-width\" />\n\n                                  </td>\n                                </tr>\n                              </table>\n\n                            </td>\n                          </tr>\n                        </tbody>\n                      </table>\n\n                      <!--[if (!mso)&(!IE)]><!-->\n                    </div><!--<![endif]-->\n                  </div>\n                </div>\n                <!--[if (mso)|(IE)]></td><![endif]-->\n                <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]-->\n              </div>\n            </div>\n          </div>\n\n\n\n          <!--[if (mso)|(IE)]></td></tr></table><![endif]-->\n        </td>\n      </tr>\n    </tbody>\n  </table>\n  <!--[if mso]></div><![endif]-->\n  <!--[if IE]></div><![endif]-->\n</body>\n\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2176,
+        -256
+      ],
+      "id": "b3b87a32-c5be-4991-be1e-670809dd557b",
+      "name": "Gmail2",
+      "webhookId": "4277e6dd-12b9-48ff-9621-b81e8ae62fec",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ljrH7hFoEdHvpBKr",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $('When Executed by Another Workflow').item.json.ImageURL }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1696,
+        -256
+      ],
+      "id": "6c821803-f54c-443f-a6a8-82eb5041d2fc",
+      "name": "get image file"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e89f9921-f425-4f44-8370-3f0301a1fe93",
+              "leftValue": "={{ $('When Executed by Another Workflow').item.json[\"Sender_Action?\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1152,
+        192
+      ],
+      "id": "5e4c4f91-ff0c-4185-a30f-6fb423d0b2d0",
+      "name": "If12"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e89f9921-f425-4f44-8370-3f0301a1fe93",
+              "leftValue": "={{ $('When Executed by Another Workflow').item.json[\"Sender_Action?\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1152,
+        -256
+      ],
+      "id": "7dd35ec7-d229-438f-809b-d46f81f9e4ea",
+      "name": "If13"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.ImageURL }}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "downloaded.jpg"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -864,
+        -80
+      ],
+      "id": "b1e50d43-7569-4757-9db1-7e4902a428cf",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "bookings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "FB_sender_id",
+              "keyValue": "={{ $('When Executed by Another Workflow').item.json.SenderID }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        -80
+      ],
+      "id": "29a0a4b8-0c11-4123-a25c-6284785e1fe5",
+      "name": "SEARCH BOOKINGS",
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE bookings\nSET\n  \"Paid?\" = 'DP',\n  \"Balance\" = {{ $('SEARCH BOOKINGS').item.json.Balance - $('Gmail').item.json.data[\"Amount Paid:\"]}},\n  \"payment_log\" = \"payment_log\" || chr(10) || 'Paid ₱{{ $('Gmail').item.json.data['Amount Paid:'] }} via {{ $('Gmail').item.json.data['Payment Method'] }} ({{ $('Gmail').item.json.data['Full or DP or Add-on?'] }})'\nWHERE \"FB_sender_id\" = '{{ $('SEARCH BOOKINGS').item.json.FB_sender_id }}';",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2992,
+        -496
+      ],
+      "id": "f93f3c75-a0c9-4647-a628-811e3b931655",
+      "name": "DOWNPAYMENT",
+      "credentials": {
+        "postgres": {
+          "id": "Zt6hQNbPpTZeVWGV",
+          "name": "AISLA_postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE bookings\nSET\n  \"Paid?\" = 'Full',\n  \"Balance\" = 0,\n  \"payment_log\" = \"payment_log\" || chr(10) || 'Paid ₱{{ $('Gmail').item.json.data['Amount Paid:'] }} via {{ $('Gmail').item.json.data['Payment Method'] }} ({{ $('Gmail').item.json.data['Full or DP or Add-on?'] }})'\nWHERE \"FB_sender_id\" = '{{ $('SEARCH BOOKINGS').item.json.FB_sender_id }}';",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2976,
+        -304
+      ],
+      "id": "ff491d1e-f253-49b1-8890-df8bc8996e6f",
+      "name": "FULL",
+      "credentials": {
+        "postgres": {
+          "id": "Zt6hQNbPpTZeVWGV",
+          "name": "AISLA_postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "bookings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "FB_sender_id",
+              "keyValue": "={{ $('When Executed by Another Workflow').item.json.SenderID }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4592,
+        -256
+      ],
+      "id": "f41c7edf-f6fc-496f-b7ea-69bdf66b1ef7",
+      "name": "Get a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "3bC4DbNYfcQMT9Gt",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE bookings\nSET  \"ID verified?\"= 'Yes'\nWHERE \"FB_sender_id\" = '{{ $('When Executed by Another Workflow').item.json.SenderID }}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2864,
+        64
+      ],
+      "id": "8ce21e18-984b-466a-a61e-67eed4745bf9",
+      "name": "ID VERIFIED",
+      "credentials": {
+        "postgres": {
+          "id": "Zt6hQNbPpTZeVWGV",
+          "name": "AISLA_postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE bookings\nSET  \"ID verified?\"= 'Yes'\nWHERE \"FB_sender_id\" = '{{ $('When Executed by Another Workflow').item.json.SenderID }}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3440,
+        304
+      ],
+      "id": "50bd0d67-070b-47dd-bb84-78b4befcf7cd",
+      "name": "ID VERIFIED1",
+      "credentials": {
+        "postgres": {
+          "id": "Zt6hQNbPpTZeVWGV",
+          "name": "AISLA_postgres"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        832,
+        704
+      ],
+      "id": "f5f19198-142c-4cc6-9807-88070cfc98ba",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        48,
+        80
+      ],
+      "id": "acd75d27-c2aa-416d-8705-cc4fdcd774f3",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG0mcdO3obbCt0lA",
+          "name": "AISLA-GEMINI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-flash-preview",
+          "mode": "list",
+          "cachedResultName": "models/gemini-3-flash-preview"
+        },
+        "text": "output in bulletted form. The output should be formatted as. \"IMAGE_CONTEXT\": (content)",
+        "inputType": "binary",
+        "binaryPropertyName": "downloaded.jpg",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        -80
+      ],
+      "id": "19c27892-01d7-4a86-a376-3400daf24571",
+      "name": "Analyze image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG0mcdO3obbCt0lA",
+          "name": "AISLA-GEMINI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        816,
+        -80
+      ],
+      "id": "1127692e-f096-402b-b269-3842bfb0c81a",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG0mcdO3obbCt0lA",
+          "name": "AISLA-GEMINI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        832,
+        368
+      ],
+      "id": "1c3ca1b8-15fe-4d43-b869-42455a458b6d",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RG0mcdO3obbCt0lA",
+          "name": "AISLA-GEMINI"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "SenderID": "25425814800408049",
+          "Name": "Trisha Adlawan",
+          "ImageURL": "https://scontent.fmnl40-1.fna.fbcdn.net/v/t1.15752-9/599914633_2460933334304299_1081198053291075620_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=0024fc&_nc_ohc=J1Hk6DMC12AQ7kNvwHKBmD4&_nc_oc=AdkSSG3cRu6BCNG0RlinPEuOLjLpyPh8zrCsj-er1wgxZ1cYzXZ9b0KEO4GXI9Twt-0&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fmnl40-1.fna&oh=03_Q7cD4AF5GGZTU_QD7e3GyUi2xLGj-8GvaEKEIP7jsbGCEkUKAw&oe=69742EDD",
+          "FirstName": "Trisha\n",
+          "Sender_Action?": true
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        []
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Information Extractor1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Gmail": {
+      "main": [
+        [
+          {
+            "node": "Gmail2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor": {
+      "main": [
+        [
+          {
+            "node": "If13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "DOWNPAYMENT",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FULL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Facebook Graph API6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API4": {
+      "main": [
+        [
+          {
+            "node": "Postgres",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API5": {
+      "main": [
+        [
+          {
+            "node": "Postgres1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres": {
+      "main": [
+        [
+          {
+            "node": "Get a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres1": {
+      "main": [
+        [
+          {
+            "node": "Get a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor1": {
+      "main": [
+        [
+          {
+            "node": "If12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "ID VERIFIED",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail1": {
+      "main": [
+        [
+          {
+            "node": "ID VERIFIED1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API1": {
+      "main": [
+        [
+          {
+            "node": "Get a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API7": {
+      "main": [
+        []
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Facebook Graph API7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API2": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API8": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Gmail1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File1": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter2": {
+      "main": [
+        []
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Execute Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API3": {
+      "main": [
+        [
+          {
+            "node": "get image file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API10": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API11": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get image file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If12": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API11",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Facebook Graph API2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If13": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API10",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Facebook Graph API3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Analyze image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SEARCH BOOKINGS": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DOWNPAYMENT": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FULL": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a row": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ID VERIFIED": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ID VERIFIED1": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing1": {
+      "main": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze image": {
+      "main": [
+        [
+          {
+            "node": "SEARCH BOOKINGS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "o5amJA9KFwg19ve1"
+  },
+  "versionId": "730d811f-e27f-4853-bb68-47cd6b09be7d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b8d3b4484574cb8eb4242e83916696f9217099625af58bec9c5859663be3af9"
+  },
+  "id": "cDO1qQ322tPDOviS",
+  "tags": []
+}
